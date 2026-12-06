@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    // "rootDir": "./src",
+    // "outDir": "./dist",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "es2025",
+    "strict": true,
+    "esModuleInterop": true,
+    "ignoreDeprecations": "6.0",
+    "types": ["node"],
+  }
+}
