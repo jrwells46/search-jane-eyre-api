@@ -9,6 +9,6 @@ node_modules/
 .env.*
 !.env.example
 
-# transpilation output
+# generated output
 dist
 /generated/prisma
