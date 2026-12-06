@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum WordStatus {
+  NEW
+  CATEGORIZABLE
+  NONCATEGORIZABLE
+
+  @@map("word_status")
+}
+
+model category {
+  id        String     @id @default(uuid()) @db.Uuid
+  name      String     @db.VarChar(255)
+  parentId  String?    @db.Uuid @map("parent_id")
+  createdAt DateTime   @default(now()) @map("created_at")
+  parent    category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children  category[] @relation("CategoryTree")
+  terms     term[]
+}
+
+model chapter {
+  id         String      @id @default(uuid()) @db.Uuid
+  index      Int
+  title      String      @db.VarChar(50)
+  createdAt  DateTime    @default(now()) @map("created_at")
+  paragraphs paragraph[]
+}
+
+model paragraph {
+  id              String   @id @default(uuid()) @db.Uuid
+  chapterId       String   @db.Uuid @map("chapter_id")
+  index           Int
+  wordCount       Int      @map("word_count")
+  isVerse         Boolean  @default(false) @map("is_verse")
+  createdAt       DateTime @default(now()) @map("created_at")
+  chapter         chapter  @relation(fields: [chapterId], references: [id])
+  paragraphTokens paragraphToken[]
+}
+
+model paragraphToken {
+  id          String    @id @default(uuid()) @db.Uuid
+  paragraphId String    @db.Uuid @map("paragraph_id")
+  index       Int
+  text        String
+  termId      String?   @db.Uuid @map("term_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  paragraph   paragraph @relation(fields: [paragraphId], references: [id])
+  term        term?     @relation(fields: [termId], references: [id])
+
+  @@map("paragraph_token")
+}
+
+model term {
+  id              String   @id @default(uuid()) @db.Uuid
+  categoryId      String   @db.Uuid @map("category_id")
+  text            String   @db.VarChar(255)
+  createdAt       DateTime @default(now()) @map("created_at")
+  category        category @relation(fields: [categoryId], references: [id])
+  paragraphTokens paragraphToken[]
+}
+
+model user {
+  id           String   @id @default(uuid()) @db.Uuid
+  username     String   @unique @db.VarChar(255)
+  passwordHash String   @db.VarChar(255) @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+}
+
+model word {
+  id        String     @id @default(uuid()) @db.Uuid
+  text      String     @db.VarChar(255)
+  status    WordStatus @default(NEW)
+  createdAt DateTime   @default(now()) @map("created_at")
+}
