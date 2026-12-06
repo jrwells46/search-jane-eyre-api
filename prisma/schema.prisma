@@ -34,13 +34,13 @@ model chapter {
 }
 
 model paragraph {
-  id              String   @id @default(uuid()) @db.Uuid
-  chapterId       String   @db.Uuid @map("chapter_id")
+  id              String           @id @default(uuid()) @db.Uuid
+  chapterId       String           @db.Uuid @map("chapter_id")
   index           Int
-  wordCount       Int      @map("word_count")
-  isVerse         Boolean  @default(false) @map("is_verse")
-  createdAt       DateTime @default(now()) @map("created_at")
-  chapter         chapter  @relation(fields: [chapterId], references: [id])
+  wordCount       Int              @map("word_count")
+  isVerse         Boolean          @default(false) @map("is_verse")
+  createdAt       DateTime         @default(now()) @map("created_at")
+  chapter         chapter          @relation(fields: [chapterId], references: [id])
   paragraphTokens paragraphToken[]
 }
 
@@ -58,11 +58,11 @@ model paragraphToken {
 }
 
 model term {
-  id              String   @id @default(uuid()) @db.Uuid
-  categoryId      String   @db.Uuid @map("category_id")
-  text            String   @db.VarChar(255)
-  createdAt       DateTime @default(now()) @map("created_at")
-  category        category @relation(fields: [categoryId], references: [id])
+  id              String           @id @default(uuid()) @db.Uuid
+  categoryId      String           @db.Uuid @map("category_id")
+  text            String           @db.VarChar(255)
+  createdAt       DateTime         @default(now()) @map("created_at")
+  category        category         @relation(fields: [categoryId], references: [id])
   paragraphTokens paragraphToken[]
 }
 
