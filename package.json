@@ -1,0 +1,11 @@
+{
+  "name": "search-jane-eyre-api",
+  "version": "1.0.0",
+  "description": "This project is the backend for managing the text and categorization data of the Search Jane Eyre project.",
+  "license": "ISC",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
