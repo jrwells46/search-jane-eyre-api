@@ -1,8 +1,10 @@
 // This is a temporary script to test prisma setup.
+// oxlint-disable no-console
 
 import { prisma } from './lib/prisma';
 
-async function main() {
+const main = async (): Promise<void> => {
+  // oxlint-disable-next-line capitalized-comments
   /* const chapter = await prisma.chapter.create({
     data: {
       title: "CHAPTER I",
@@ -48,15 +50,14 @@ async function main() {
       paragraphs: true,
     },
   });
-  console.log("All chapters:", JSON.stringify(allChapters, null, 2));
+
+  console.log("All chapters:", JSON.stringify(allChapters, undefined, 2));
 }
 
-main()
-  .then(async () => {
-    await prisma.$disconnect();
-  })
-  .catch(async (e) => {
-    console.error(e);
-    await prisma.$disconnect();
-    process.exit(1);
-  });
+try {
+  await main();
+  await prisma.$disconnect();
+} catch (error) {
+  await prisma.$disconnect();
+  throw error;
+}

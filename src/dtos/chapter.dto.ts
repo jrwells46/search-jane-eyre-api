@@ -1,10 +1,8 @@
-import { chapterModel } from '../../generated/prisma/models';
+import type { chapterModel } from '../../generated/prisma/models';
 
-export interface GetAllChaptersDto {
-  [index: number]: chapterModel;
-}
+export type GetAllChaptersDto = chapterModel[];
 
-export interface GetChapterDto extends chapterModel {
+export type GetChapterDto = chapterModel & {
   paragraphs: {
     id: string;
     text: string;

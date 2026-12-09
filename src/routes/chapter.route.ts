@@ -1,5 +1,5 @@
+import { getAllChapters, getChapterById } from '../controllers/chapter.controller';
 import { Router } from 'express';
-import { getAllChapters, getChapterById } from '../controllers/chapterController';
 
 const chapterRouter = Router();
 
