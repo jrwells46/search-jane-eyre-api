@@ -1,5 +1,6 @@
+import type { GetAllChaptersDto, GetChapterDto } from '../dtos/chapter.dto';
+import CustomNotFoundError from '../errors/custom-not-found-error';
 import { prisma } from '../lib/prisma';
-import { GetAllChaptersDto, GetChapterDto } from '../dtos/chapter.dto';
 
 export const chapterService = {
   async getAllChapters(): Promise<GetAllChaptersDto> {
@@ -10,7 +11,7 @@ export const chapterService = {
     });
   },
 
-  async getChapterById(id: string): Promise<GetChapterDto | null> {
+  async getChapterById(id: string): Promise<GetChapterDto> {
     interface NormalizedParagraph {
       chapterId: string;
       chapterIndex: number;
@@ -35,8 +36,8 @@ export const chapterService = {
       ORDER BY p.index;
     `;
 
-    if (!normalizedParagraphs.length) {
-      return null;
+    if (normalizedParagraphs.length === 0) {
+      throw new CustomNotFoundError(`Chapter with id ${id} not found`);
     }
 
     return {
@@ -44,12 +45,10 @@ export const chapterService = {
       index: normalizedParagraphs[0].chapterIndex,
       title: normalizedParagraphs[0].chapterTitle,
       createdAt: normalizedParagraphs[0].chapterCreatedAt,
-      paragraphs: normalizedParagraphs.map((normalizedParagraph) => {
-        return {
-          id: normalizedParagraph.paragraphId,
-          text: normalizedParagraph.paragraphText,
-        };
-      }),
+      paragraphs: normalizedParagraphs.map((normalizedParagraph) => ({
+        id: normalizedParagraph.paragraphId,
+        text: normalizedParagraph.paragraphText,
+      })),
     };
   },
 }

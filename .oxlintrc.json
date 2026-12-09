@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error",
+    "style": "error",
+    "restriction": "error",
+    "nursery": "off"
+  },
+  "rules": {
+    "explicit-function-return-type": "off",
+    "typescript/explicit-module-boundary-types": "off",
+    "max-params": "off",
+    "new-cap": "off",
+    "no-async-await": "off",
+    "no-magic-numbers": "off",
+    "no-ternary": "off",
+    "no-undefined": "off",
+    "one-var": "off",
+    "sort-keys": "off"
+  },
+  "env": {
+    "builtin": true
+  }
+}

@@ -1,14 +1,15 @@
+// oxlint-disable no-console
 process.loadEnvFile();
 
-import express, { NextFunction, Request, Response } from 'express';
-import chapterRouter from './routes/chapterRouter';
-import CustomError from './errors/CustomError.js';
+import express, { type NextFunction, type Request, type Response } from 'express';
+import CustomError from './errors/custom-error.js';
+import chapterRouter from './routes/chapter.route.js';
 
 const app = express();
 
 app.use('/chapters', chapterRouter);
 
-app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+app.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
   console.error(err);
   const status = err instanceof CustomError ? err.statusCode : 500;
   res.status(status).send(err.message);
