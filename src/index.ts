@@ -1,7 +1,11 @@
 // oxlint-disable no-console
 process.loadEnvFile();
 
-import express, { type NextFunction, type Request, type Response } from 'express';
+import express, {
+  type NextFunction,
+  type Request,
+  type Response,
+} from 'express';
 import CustomError from './errors/custom-error.js';
 import chapterRouter from './routes/chapter.route.js';
 

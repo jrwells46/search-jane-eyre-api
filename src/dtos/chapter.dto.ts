@@ -7,4 +7,4 @@ export type GetChapterDto = chapterModel & {
     id: string;
     text: string;
   }[];
-}
+};
