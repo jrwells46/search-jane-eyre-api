@@ -1,4 +1,5 @@
 import type { GetAllChaptersDto, GetChapterDto } from '../dtos/chapter.dto';
+import CustomNotFoundError from '../errors/custom-not-found-error';
 import { prisma } from '../lib/prisma';
 
 export const chapterService = {
@@ -10,7 +11,7 @@ export const chapterService = {
     });
   },
 
-  async getChapterById(id: string): Promise<GetChapterDto | undefined> {
+  async getChapterById(id: string): Promise<GetChapterDto> {
     interface NormalizedParagraph {
       chapterId: string;
       chapterIndex: number;
@@ -36,7 +37,7 @@ export const chapterService = {
     `;
 
     if (normalizedParagraphs.length === 0) {
-      return undefined;
+      throw new CustomNotFoundError(`Chapter with id ${id} not found`);
     }
 
     return {
