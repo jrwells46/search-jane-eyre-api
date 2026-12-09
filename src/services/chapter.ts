@@ -1,8 +1,8 @@
 import { prisma } from '../lib/prisma';
-import { chapterModel } from '../../generated/prisma/models';
+import { GetAllChaptersDto, GetChapterDto } from '../dtos/chapter.dto';
 
 export const chapterService = {
-  async getAllChapters() {
+  async getAllChapters(): Promise<GetAllChaptersDto> {
     return await prisma.chapter.findMany({
       orderBy: {
         index: 'asc',
@@ -10,7 +10,7 @@ export const chapterService = {
     });
   },
 
-  async getChapterById(id: string) {
+  async getChapterById(id: string): Promise<GetChapterDto | null> {
     interface NormalizedParagraph {
       chapterId: string;
       chapterIndex: number;
@@ -39,13 +39,6 @@ export const chapterService = {
       return null;
     }
 
-    interface ChapterWithSimpleParagraphs extends chapterModel {
-      paragraphs: {
-        id: string;
-        text: string;
-      }[];
-    }
-
     return {
       id: normalizedParagraphs[0].chapterId,
       index: normalizedParagraphs[0].chapterIndex,
@@ -57,6 +50,6 @@ export const chapterService = {
           text: normalizedParagraph.paragraphText,
         };
       }),
-    } as ChapterWithSimpleParagraphs;
+    };
   },
 }
