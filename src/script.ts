@@ -3,11 +3,11 @@
 
 import { prisma } from './lib/prisma';
 
-const main = async (): Promise<void> => {
+const main = async () => {
   // oxlint-disable-next-line capitalized-comments
   /* const chapter = await prisma.chapter.create({
     data: {
-      title: "CHAPTER I",
+      title: 'CHAPTER I',
       index: 0,
       paragraphs: {
         create: [
@@ -43,7 +43,7 @@ const main = async (): Promise<void> => {
     },
   });
 
-  console.log("Created chapter:", chapter); */
+  console.log('Created chapter:', chapter); */
 
   const allChapters = await prisma.chapter.findMany({
     include: {
@@ -51,7 +51,7 @@ const main = async (): Promise<void> => {
     },
   });
 
-  console.log("All chapters:", JSON.stringify(allChapters, undefined, 2));
+  console.log('All chapters:', JSON.stringify(allChapters, undefined, 2));
 }
 
 try {
