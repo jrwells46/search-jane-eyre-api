@@ -1,13 +1,13 @@
-import type { Request, Response } from 'express';
+import type { RequestHandler } from 'express';
 import { chapterService } from '../services/chapter.service';
 
-export const getAllChapters = async (req: Request, res: Response) => {
+export const getAllChapters: RequestHandler = async (req, res) => {
   const chapters = await chapterService.getAllChapters();
   res.json(chapters);
 };
 
-export const getChapterById = async (req: Request<{ id: string }>, res: Response) => {
+export const getChapterById: RequestHandler = async (req, res) => {
   const { id } = req.params;
-  const chapter = await chapterService.getChapterById(id);
+  const chapter = await chapterService.getChapterById(id as string);
   res.json(chapter);
 };

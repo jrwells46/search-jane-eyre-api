@@ -52,7 +52,7 @@ const main = async () => {
   });
 
   console.log('All chapters:', JSON.stringify(allChapters, undefined, 2));
-}
+};
 
 try {
   await main();
