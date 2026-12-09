@@ -3,7 +3,7 @@
 import { prisma } from './lib/prisma';
 
 async function main() {
-  const chapter = await prisma.chapter.create({
+  /* const chapter = await prisma.chapter.create({
     data: {
       title: "CHAPTER I",
       index: 0,
@@ -41,7 +41,7 @@ async function main() {
     },
   });
 
-  console.log("Created chapter:", chapter);
+  console.log("Created chapter:", chapter); */
 
   const allChapters = await prisma.chapter.findMany({
     include: {
