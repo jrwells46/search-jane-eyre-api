@@ -6,10 +6,16 @@ import express, {
   type Request,
   type Response,
 } from 'express';
-import CustomError from './errors/custom-error.js';
-import chapterRouter from './routes/chapter.route.js';
+import CustomError from './errors/custom-error';
+import authRouter from './routes/auth.route';
+import chapterRouter from './routes/chapter.route';
+import verifyJWT from './middleware/verify-jwt';
 
 const app = express();
+
+app.use('/auth', authRouter);
+
+app.use(verifyJWT);
 
 app.use('/chapters', chapterRouter);
 
