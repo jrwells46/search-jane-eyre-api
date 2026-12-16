@@ -4,5 +4,5 @@ import { authService } from '../services/auth.service';
 export const authenticate: RequestHandler = async (req, res) => {
   const { username, password } = req.body;
   const authToken = await authService.authenticateUser(username, password);
-  res.json(authToken);
+  res.status(201).json(authToken);
 };

@@ -1,47 +1,63 @@
-import * as controller from '../../src/controllers/auth.controller';
 import authRouter from '../../src/routes/auth.route';
+import { authService } from '../../src/services/auth.service';
 import createTestAgent from '../helpers/create-test-agent';
 
 const api = createTestAgent('/auth', authRouter);
 
-jest.mock('../../src/controllers/auth.controller');
+jest.mock('../../src/services/auth.service');
 
-const mockedController = jest.mocked(controller);
-
-mockedController.authenticate.mockImplementation((req, res) =>
-  res.status(201).json(req.body),
-);
-
-const postAuth = async (body: Record<string, string>, status: number) =>
-  await api.post('/auth').send(body).expect(status);
+const mockedService = jest.mocked(authService);
 
 describe('auth router', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  test('POST /auth calls authController.authenticate', async () => {
-    await postAuth({ username: 'username', password: 'password' }, 201);
-    expect(controller.authenticate).toHaveBeenCalled();
-  });
+  describe('POST /auth', () => {
+    const mockToken = { token: '123' };
+    mockedService.authenticateUser.mockImplementation((_username, _password) =>
+      Promise.resolve(mockToken),
+    );
 
-  test('POST /auth fails on missing username', async () => {
-    await postAuth({ password: 'password' }, 400);
-    expect(controller.authenticate).not.toHaveBeenCalled();
-  });
+    test('calls authService.authenticateUser and returns token', async () => {
+      const response = await api
+        .post('/auth')
+        .send({ username: 'username', password: 'password' });
+      expect(response.status).toBe(201);
+      expect(response.body).toEqual(mockToken);
+      expect(authService.authenticateUser).toHaveBeenCalled();
+    });
 
-  test('POST /auth fails on missing password', async () => {
-    await postAuth({ username: 'username' }, 400);
-    expect(controller.authenticate).not.toHaveBeenCalled();
-  });
+    test('fails on missing username', async () => {
+      const response = await api.post('/auth').send({ password: 'password' });
+      expect(response.status).toBe(400);
+      expect(authService.authenticateUser).not.toHaveBeenCalled();
+    });
 
-  test('POST /auth trims whitespace from username', async () => {
-    const body = { username: '  username  ', password: 'password' };
-    const response = await postAuth(body, 201);
-    expect(response.body.username).toBe('username');
-  });
+    test('fails on missing password', async () => {
+      const response = await api.post('/auth').send({ username: 'username' });
+      expect(response.status).toBe(400);
+      expect(authService.authenticateUser).not.toHaveBeenCalled();
+    });
 
-  test('POST /auth does not trim whitespace from password', async () => {
-    const body = { username: 'username', password: '  password  ' };
-    const response = await postAuth(body, 201);
-    expect(response.body.password).toBe('  password  ');
+    test('trims whitespace from username', async () => {
+      const response = await api
+        .post('/auth')
+        .send({ username: '  username  ', password: 'password' });
+      expect(response.status).toBe(201);
+      expect(authService.authenticateUser).toHaveBeenCalledWith(
+        'username',
+        'password',
+      );
+    });
+
+    test('does not trim whitespace from password', async () => {
+      const response = await api
+        .post('/auth')
+        .send({ username: 'username', password: '  password  ' });
+      expect(response.status).toBe(201);
+      expect(authService.authenticateUser).toHaveBeenCalledWith(
+        'username',
+        '  password  ',
+      );
+    });
   });
 });

@@ -12,7 +12,7 @@
   },
   "rules": {
     "explicit-function-return-type": "off",
-    "typescript/explicit-module-boundary-types": "off",
+    "init-declarations": "off",
     "max-params": "off",
     "new-cap": "off",
     "no-async-await": "off",
@@ -20,8 +20,17 @@
     "no-ternary": "off",
     "no-undefined": "off",
     "one-var": "off",
-    "sort-keys": "off"
+    "sort-keys": "off",
+    "typescript/explicit-module-boundary-types": "off"
   },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts"],
+      "rules": {
+        "max-lines-per-function": "off"
+      }
+    }
+  ],
   "env": {
     "builtin": true
   }
