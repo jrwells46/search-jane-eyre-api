@@ -1,11 +1,8 @@
 import * as controller from '../../src/controllers/auth.controller';
 import authRouter from '../../src/routes/auth.route';
-import express from 'express';
-import request from 'supertest';
+import createTestAgent from '../helpers/create-test-agent';
 
-const app = express();
-app.use(express.json());
-app.use('/auth', authRouter);
+const api = createTestAgent('/auth', authRouter);
 
 jest.mock('../../src/controllers/auth.controller');
 
@@ -15,38 +12,36 @@ mockedController.authenticate.mockImplementation((req, res) =>
   res.status(201).json(req.body),
 );
 
+const postAuth = async (body: Record<string, string>, status: number) =>
+  await api.post('/auth').send(body).expect(status);
+
 describe('auth router', () => {
   beforeEach(() => jest.clearAllMocks());
 
   test('POST /auth calls authController.authenticate', async () => {
-    await request(app)
-      .post('/auth')
-      .send({ username: 'username', password: 'password' })
-      .expect(201);
-
+    await postAuth({ username: 'username', password: 'password' }, 201);
     expect(controller.authenticate).toHaveBeenCalled();
   });
 
   test('POST /auth fails on missing username', async () => {
-    await request(app).post('/auth').send({ password: 'password' }).expect(400);
-
+    await postAuth({ password: 'password' }, 400);
     expect(controller.authenticate).not.toHaveBeenCalled();
   });
 
   test('POST /auth fails on missing password', async () => {
-    await request(app).post('/auth').send({ username: 'username' }).expect(400);
-
+    await postAuth({ username: 'username' }, 400);
     expect(controller.authenticate).not.toHaveBeenCalled();
   });
 
   test('POST /auth trims whitespace from username', async () => {
-    await request(app)
-      .post('/auth')
-      .send({ username: '  username  ', password: '  password  ' })
-      .expect(201)
-      .expect((response) => {
-        expect(response.body.username).toBe('username');
-        expect(response.body.password).toBe('  password  ');
-      });
+    const body = { username: '  username  ', password: 'password' };
+    const response = await postAuth(body, 201);
+    expect(response.body.username).toBe('username');
+  });
+
+  test('POST /auth does not trim whitespace from password', async () => {
+    const body = { username: 'username', password: '  password  ' };
+    const response = await postAuth(body, 201);
+    expect(response.body.password).toBe('  password  ');
   });
 });
