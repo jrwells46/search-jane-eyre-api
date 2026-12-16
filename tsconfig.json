@@ -8,6 +8,7 @@
     "strict": true,
     "esModuleInterop": true,
     "ignoreDeprecations": "6.0",
-    "types": ["node"]
+    // "jest" included due to swc/jest mocking issue: https://github.com/swc-project/jest/issues/14
+    "types": ["jest", "node"]
   }
 }
