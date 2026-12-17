@@ -14,7 +14,6 @@ let next: NextFunction;
 describe('verify JWT', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-
     res = { status: jest.fn().mockReturnThis(), json: jest.fn() };
     next = jest.fn();
   });
@@ -37,7 +36,7 @@ describe('verify JWT', () => {
     expect(next).not.toHaveBeenCalled();
   });
 
-  test('returns 401 when authorization header is absent', () => {
+  test('returns 401 when authorization header is malformed', () => {
     req = { headers: { authorization: 'Bear 123' } };
 
     expect(() => {
