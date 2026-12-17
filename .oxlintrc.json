@@ -17,6 +17,7 @@
     "new-cap": "off",
     "no-async-await": "off",
     "no-magic-numbers": "off",
+    "no-null": "off",
     "no-ternary": "off",
     "no-undefined": "off",
     "one-var": "off",
