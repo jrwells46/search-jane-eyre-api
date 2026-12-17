@@ -2,7 +2,7 @@ import app from '../../src/app';
 import jwt from 'jsonwebtoken';
 import request from 'supertest';
 
-type HttpMethod = 'get' | 'post' | 'put' | 'patch' | 'delete';
+export type HttpMethod = 'get' | 'post' | 'put' | 'patch' | 'delete';
 
 const apiClient = (token?: string) => {
   const hook = (method: HttpMethod) => (url: string) =>
@@ -31,6 +31,7 @@ const generateToken = () => {
   return token;
 };
 
-export const authorizedRequest = apiClient(generateToken());
-
-export const unauthorizedRequest = apiClient();
+export const api = Object.assign(apiClient(), {
+  auth: apiClient(generateToken()),
+  invalidAuth: apiClient('123'),
+});

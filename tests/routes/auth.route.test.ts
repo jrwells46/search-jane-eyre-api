@@ -1,4 +1,4 @@
-import { unauthorizedRequest as api } from '../helpers/request';
+import { api } from '../helpers/request';
 import { authService } from '../../src/services/auth.service';
 
 jest.mock('../../src/services/auth.service');

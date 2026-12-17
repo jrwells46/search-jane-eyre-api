@@ -24,9 +24,8 @@ const verifyJWT: RequestHandler = (req, res, next) => {
   try {
     jwt.verify(token, secret);
     next();
-  } catch (error) {
-    res.status(403);
-    next(error);
+  } catch {
+    throw new CustomUnauthorizedError('Token could not be verified');
   }
 };
 

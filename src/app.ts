@@ -1,4 +1,3 @@
-// oxlint-disable no-console
 import express, {
   type NextFunction,
   type Request,
@@ -20,7 +19,6 @@ app.use(verifyJWT);
 app.use('/chapters', chapterRouter);
 
 app.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
-  console.error(err);
   const status = err instanceof CustomError ? err.statusCode : 500;
   res.status(status).send(err.message);
 });

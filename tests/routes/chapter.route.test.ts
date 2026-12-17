@@ -2,7 +2,7 @@ import type {
   GetAllChaptersDto,
   GetChapterDto,
 } from '../../src/dtos/chapter.dto.js';
-import { authorizedRequest as api } from '../helpers/request';
+import { api } from '../helpers/request';
 import { chapterService } from '../../src/services/chapter.service';
 
 jest.mock('../../src/services/chapter.service');
@@ -19,7 +19,7 @@ describe('chapter router', () => {
     );
 
     test('calls chapterService.getAllChapters and returns chapters', async () => {
-      const response = await api.get('/chapters');
+      const response = await api.auth.get('/chapters');
       expect(response.status).toBe(200);
       expect(response.body).toEqual(mockChapters);
       expect(chapterService.getAllChapters).toHaveBeenCalled();
@@ -37,7 +37,7 @@ describe('chapter router', () => {
     );
 
     test('calls chapterService.getChapterById and returns chapter', async () => {
-      const response = await api.get(
+      const response = await api.auth.get(
         '/chapters/00000000-0000-0000-0000-000000000000',
       );
       expect(response.status).toBe(200);
@@ -46,7 +46,7 @@ describe('chapter router', () => {
     });
 
     test('fails on invalid chapter ID', async () => {
-      const response = await api.get(
+      const response = await api.auth.get(
         '/chapters/00000000-0000-0000-0000-00000000000',
       );
       expect(response.status).toBe(400);
