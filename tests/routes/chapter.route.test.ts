@@ -2,11 +2,8 @@ import type {
   GetAllChaptersDto,
   GetChapterDto,
 } from '../../src/dtos/chapter.dto.js';
-import chapterRouter from '../../src/routes/chapter.route';
+import { authorizedRequest as api } from '../helpers/request';
 import { chapterService } from '../../src/services/chapter.service';
-import createTestAgent from '../helpers/create-test-agent';
-
-const api = createTestAgent('/chapters', chapterRouter);
 
 jest.mock('../../src/services/chapter.service');
 

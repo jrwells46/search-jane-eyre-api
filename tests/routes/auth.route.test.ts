@@ -1,8 +1,5 @@
-import authRouter from '../../src/routes/auth.route';
+import { unauthorizedRequest as api } from '../helpers/request';
 import { authService } from '../../src/services/auth.service';
-import createTestAgent from '../helpers/create-test-agent';
-
-const api = createTestAgent('/auth', authRouter);
 
 jest.mock('../../src/services/auth.service');
 
