@@ -1,6 +1,17 @@
-import type { GetAllChaptersDto, GetChapterDto } from '../dtos/chapter.dto';
+import type {
+  CreateChapterDto,
+  GetAllChaptersDto,
+  GetChapterDto,
+} from '../dtos/chapter.dto';
 import CustomNotFoundError from '../errors/custom-not-found-error';
 import { prisma } from '../lib/prisma';
+
+const getWordCount = (paragraphText: string) =>
+  paragraphText
+    .trim()
+    .replaceAll(/[^a-zA-Z0-9 —]/gu, '')
+    .replace(/—$/u, '')
+    .split(/[ —]/u).length;
 
 export const chapterService = {
   async getAllChapters(): Promise<GetAllChaptersDto> {
@@ -50,5 +61,47 @@ export const chapterService = {
         text: normalizedParagraph.paragraphText,
       })),
     };
+  },
+
+  async createChapter(title: string, text: string): Promise<CreateChapterDto> {
+    const paragraphs = text
+      .split('\n')
+      .filter((paragraph) => paragraph.length)
+      .map((paragraph) => ({
+        text: paragraph.trim(),
+        wordCount: getWordCount(paragraph),
+        isVerse: paragraph.at(0) === ' ',
+      }));
+
+    return await prisma.$transaction(async (tx) => {
+      const currentCount = await tx.chapter.count();
+
+      return tx.chapter.create({
+        data: {
+          title,
+          index: currentCount,
+          paragraphs: {
+            create: paragraphs.map((paragraph, index) => ({
+              index,
+              wordCount: paragraph.wordCount,
+              isVerse: paragraph.isVerse,
+              paragraphTokens: {
+                create: {
+                  index: 0,
+                  text: paragraph.text,
+                },
+              },
+            })),
+          },
+        },
+        include: {
+          paragraphs: {
+            include: {
+              paragraphTokens: true,
+            },
+          },
+        },
+      });
+    });
   },
 };

@@ -1,5 +1,6 @@
 import { api } from '../helpers/request';
 import { authService } from '../../src/services/auth.service';
+import mockToken from '../fixtures/dtos/auth/authenticate-user-dto';
 
 jest.mock('../../src/services/auth.service');
 
@@ -9,10 +10,7 @@ describe('auth router', () => {
   beforeEach(() => jest.clearAllMocks());
 
   describe('POST /auth', () => {
-    const mockToken = { token: '123' };
-    mockedService.authenticateUser.mockImplementation((_username, _password) =>
-      Promise.resolve(mockToken),
-    );
+    mockedService.authenticateUser.mockResolvedValue(mockToken);
 
     test('calls authService.authenticateUser and returns token', async () => {
       const response = await api

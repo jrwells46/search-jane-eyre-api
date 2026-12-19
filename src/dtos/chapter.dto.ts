@@ -1,4 +1,8 @@
-import type { chapterModel } from '../../generated/prisma/models';
+import type {
+  chapterModel,
+  paragraphModel,
+  paragraphTokenModel,
+} from '../../generated/prisma/models';
 
 export type GetAllChaptersDto = chapterModel[];
 
@@ -7,4 +11,10 @@ export type GetChapterDto = chapterModel & {
     id: string;
     text: string;
   }[];
+};
+
+export type CreateChapterDto = chapterModel & {
+  paragraphs: (paragraphModel & {
+    paragraphTokens: paragraphTokenModel[];
+  })[];
 };
