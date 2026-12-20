@@ -10,6 +10,7 @@ const getWordCount = (paragraphText: string) =>
   paragraphText
     .trim()
     .replaceAll(/[^a-zA-Z0-9 —]/gu, '')
+    .replaceAll(/——/gu, '__')
     .replace(/—$/u, '')
     .split(/[ —]/u).length;
 
