@@ -7,6 +7,7 @@ const protectedEndpoints: { path: string; method: HttpMethod }[] = [
   { path: '/chapters', method: 'get' },
   { path: '/chapters/00000000-0000-0000-0000-000000000000', method: 'get' },
   { path: '/chapters', method: 'post' },
+  { path: '/chapters/00000000-0000-0000-0000-000000000000', method: 'patch' },
 ];
 
 describe('security', () => {

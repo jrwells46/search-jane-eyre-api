@@ -18,3 +18,5 @@ export type CreateChapterDto = chapterModel & {
     paragraphTokens: paragraphTokenModel[];
   })[];
 };
+
+export type UpdateChapterDto = chapterModel;
