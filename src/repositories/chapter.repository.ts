@@ -70,4 +70,11 @@ export const chapterRepository = {
       });
     });
   },
+
+  async update(id: string, title: string) {
+    return await prisma.chapter.update({
+      where: { id },
+      data: { title },
+    });
+  },
 };

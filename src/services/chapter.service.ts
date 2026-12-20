@@ -2,15 +2,17 @@ import type {
   CreateChapterDto,
   GetAllChaptersDto,
   GetChapterDto,
+  UpdateChapterDto,
 } from '../dtos/chapter.dto';
 import CustomNotFoundError from '../errors/custom-not-found-error';
+import { Prisma } from '../../generated/prisma/client';
 import { chapterRepository } from '../repositories/chapter.repository';
 
 const getWordCount = (paragraphText: string) =>
   paragraphText
     .trim()
     .replaceAll(/[^a-zA-Z0-9 —]/gu, '')
-    .replaceAll(/——/gu, '__')
+    .replaceAll('——', '__')
     .replace(/—$/u, '')
     .split(/[ —]/u).length;
 
@@ -50,5 +52,19 @@ export const chapterService = {
       }));
 
     return await chapterRepository.create(title, paragraphs);
+  },
+
+  async updateChapter(id: string, title: string): Promise<UpdateChapterDto> {
+    try {
+      return await chapterRepository.update(id, title);
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new CustomNotFoundError(`Chapter with id ${id} not found`);
+      }
+      throw error;
+    }
   },
 };

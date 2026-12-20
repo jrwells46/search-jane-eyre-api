@@ -17,3 +17,10 @@ export const createChapter: RequestHandler = async (req, res) => {
   const chapter = await chapterService.createChapter(title, text);
   res.status(201).json(chapter);
 };
+
+export const updateChapter: RequestHandler = async (req, res) => {
+  const { id } = req.params;
+  const { title } = req.body;
+  const chapter = await chapterService.updateChapter(id as string, title);
+  res.status(201).json(chapter);
+};
