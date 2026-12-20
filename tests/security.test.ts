@@ -6,6 +6,7 @@ jest.mock('../src/services/chapter.service');
 const protectedEndpoints: { path: string; method: HttpMethod }[] = [
   { path: '/chapters', method: 'get' },
   { path: '/chapters/00000000-0000-0000-0000-000000000000', method: 'get' },
+  { path: '/chapters', method: 'post' },
 ];
 
 describe('security', () => {

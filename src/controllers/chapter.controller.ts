@@ -11,3 +11,9 @@ export const getChapterById: RequestHandler = async (req, res) => {
   const chapter = await chapterService.getChapterById(id as string);
   res.json(chapter);
 };
+
+export const createChapter: RequestHandler = async (req, res) => {
+  const { title, text } = req.body;
+  const chapter = await chapterService.createChapter(title, text);
+  res.status(201).json(chapter);
+};
