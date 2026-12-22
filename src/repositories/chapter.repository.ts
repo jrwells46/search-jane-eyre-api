@@ -12,7 +12,7 @@ export const chapterRepository = {
     });
   },
 
-  async getNormalizedParagraphsById(id: string, db: DbClient = prisma) {
+  async getNormalizedParagraphs(id: string, db: DbClient = prisma) {
     interface NormalizedParagraph {
       chapterId: string;
       chapterIndex: number;

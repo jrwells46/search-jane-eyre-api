@@ -1,5 +1,5 @@
 import { chapterService } from '../../../src/services/chapter.service';
-import mockChapters from '../../fixtures/dtos/chapter/get-chapters-dto';
+import mockChapters from '../../fixtures/query-results/chapter/get-all';
 import { prisma } from '../../../src/lib/prisma';
 
 jest.mock('../../../src/lib/prisma', () => ({

@@ -1,7 +1,7 @@
 import CustomNotFoundError from '../../../src/errors/custom-not-found-error';
 import { Prisma } from '../../../generated/prisma/client';
 import { chapterService } from '../../../src/services/chapter.service';
-import mockUpdatedChapter from '../../fixtures/dtos/chapter/update-chapter-dto';
+import mockUpdatedChapter from '../../fixtures/query-results/chapter/update';
 import { prisma } from '../../../src/lib/prisma';
 
 jest.mock('../../../src/lib/prisma', () => ({

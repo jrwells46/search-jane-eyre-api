@@ -27,7 +27,7 @@ export const chapterService = {
 
   async getChapterById(id: string): Promise<GetChapterDto> {
     const normalizedParagraphs =
-      await chapterRepository.getNormalizedParagraphsById(id);
+      await chapterRepository.getNormalizedParagraphs(id);
 
     if (normalizedParagraphs.length === 0) {
       throw new CustomNotFoundError(`Chapter with id ${id} not found`);

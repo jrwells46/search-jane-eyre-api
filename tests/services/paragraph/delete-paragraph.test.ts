@@ -1,6 +1,6 @@
 import CustomNotFoundError from '../../../src/errors/custom-not-found-error';
 import { Prisma } from '../../../generated/prisma/client';
-import mockParagraph from '../../fixtures/dtos/paragraphs/delete-chapter-dto';
+import mockParagraph from '../../fixtures/query-results/paragraphs/delete';
 import { paragraphService } from '../../../src/services/paragraph.service';
 import { prisma } from '../../../src/lib/prisma';
 
