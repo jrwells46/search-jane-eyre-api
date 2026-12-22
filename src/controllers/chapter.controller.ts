@@ -1,3 +1,4 @@
+import type { Direction } from '../enums/chapter.enums';
 import type { RequestHandler } from 'express';
 import { chapterService } from '../services/chapter.service';
 
@@ -23,4 +24,13 @@ export const updateChapter: RequestHandler = async (req, res) => {
   const { title } = req.body;
   const chapter = await chapterService.updateChapter(id as string, title);
   res.status(201).json(chapter);
+};
+
+export const reorderChapter: RequestHandler = async (req, res) => {
+  const { id, direction } = req.params;
+  const chapters = await chapterService.reorderChapter(
+    id as string,
+    direction as Direction,
+  );
+  res.status(201).json(chapters);
 };
