@@ -12,6 +12,10 @@ const protectedEndpoints: { path: string; method: HttpMethod }[] = [
     path: '/chapters/00000000-0000-0000-0000-000000000000/reorder/UP',
     method: 'post',
   },
+  {
+    path: '/chapters/00000000-0000-0000-0000-000000000000/paragraphs/00000000-0000-0000-0000-000000000000',
+    method: 'delete',
+  },
 ];
 
 describe('security', () => {
