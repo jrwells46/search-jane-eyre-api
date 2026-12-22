@@ -29,3 +29,11 @@ export const updateChapterRules = [
     },
   ),
 ];
+
+export const reorderChapterRules = [
+  param('id').isUUID().withMessage('Chapter ID must be a UUID'),
+  param('direction')
+    .toUpperCase()
+    .isIn(['UP', 'DOWN'])
+    .withMessage('Direction must be UP or DOWN'),
+];

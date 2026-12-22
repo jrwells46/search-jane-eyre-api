@@ -14,6 +14,8 @@ jest.mock('../../../src/lib/prisma', () => ({
 
 const prismaMock = jest.mocked(prisma);
 
+beforeEach(() => jest.clearAllMocks());
+
 describe('updateChapter', () => {
   test('chapter with ID successfully returned', async () => {
     prismaMock.chapter.update.mockResolvedValue(mockUpdatedChapter);
@@ -24,7 +26,10 @@ describe('updateChapter', () => {
     );
 
     expect(result).toEqual(mockUpdatedChapter);
-    expect(prismaMock.chapter.update).toHaveBeenCalled();
+    expect(prismaMock.chapter.update).toHaveBeenCalledWith({
+      where: { id: '00000000-0000-0000-0000-000000000000' },
+      data: { title: 'CHAPTER I - UPDATED' },
+    });
   });
 
   test('chapter with ID does not exist', async () => {
@@ -42,6 +47,9 @@ describe('updateChapter', () => {
       ),
     ).rejects.toThrow(CustomNotFoundError);
 
-    expect(prismaMock.chapter.update).toHaveBeenCalled();
+    expect(prismaMock.chapter.update).toHaveBeenCalledWith({
+      where: { id: '00000000-0000-0000-0000-000000000000' },
+      data: { title: 'CHAPTER I - UPDATED' },
+    });
   });
 });

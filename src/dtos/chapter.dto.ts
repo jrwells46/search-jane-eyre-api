@@ -20,3 +20,5 @@ export type CreateChapterDto = chapterModel & {
 };
 
 export type UpdateChapterDto = chapterModel;
+
+export type ReorderChapterDto = chapterModel[];

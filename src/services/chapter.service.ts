@@ -2,11 +2,15 @@ import type {
   CreateChapterDto,
   GetAllChaptersDto,
   GetChapterDto,
+  ReorderChapterDto,
   UpdateChapterDto,
 } from '../dtos/chapter.dto';
+import CustomBadRequestError from '../errors/custom-bad-request.error';
 import CustomNotFoundError from '../errors/custom-not-found-error';
+import { Direction } from '../enums/chapter.enums';
 import { Prisma } from '../../generated/prisma/client';
 import { chapterRepository } from '../repositories/chapter.repository';
+import { prisma } from '../lib/prisma';
 
 const getWordCount = (paragraphText: string) =>
   paragraphText
@@ -51,7 +55,10 @@ export const chapterService = {
         isVerse: paragraph.at(0) === ' ',
       }));
 
-    return await chapterRepository.create(title, paragraphs);
+    return await prisma.$transaction(async (tx) => {
+      const index = await chapterRepository.getCount(tx);
+      return chapterRepository.create(title, index, paragraphs, tx);
+    });
   },
 
   async updateChapter(id: string, title: string): Promise<UpdateChapterDto> {
@@ -66,5 +73,36 @@ export const chapterService = {
       }
       throw error;
     }
+  },
+
+  async reorderChapter(
+    id: string,
+    direction: Direction,
+  ): Promise<ReorderChapterDto> {
+    return await prisma.$transaction(async (tx) => {
+      const chapters = await chapterRepository.getAdjacent(id, direction, tx);
+
+      if (chapters.length === 0) {
+        throw new CustomNotFoundError(`Chapter with id ${id} not found`);
+      }
+
+      if (chapters.length === 1 && direction === Direction.Up) {
+        throw new CustomBadRequestError(
+          'First chapter in list cannot be reordered UP',
+        );
+      }
+
+      if (chapters.length === 1 && direction === Direction.Down) {
+        throw new CustomBadRequestError(
+          'Last chapter in list cannot be reordered DOWN',
+        );
+      }
+
+      return await chapterRepository.reorder(
+        chapters[0].id,
+        chapters[1].id,
+        tx,
+      );
+    });
   },
 };
