@@ -1,6 +1,6 @@
 import { chapterService } from '../../../src/services/chapter.service';
 import mockChapterText from '../../fixtures/jane-eyre-chapter-i';
-import mockCreatedChapter from '../../fixtures/dtos/chapter/create-chapter-dto';
+import mockCreatedChapter from '../../fixtures/query-results/chapter/create';
 import { prisma } from '../../../src/lib/prisma';
 
 jest.mock('../../../src/lib/prisma', () => ({

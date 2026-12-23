@@ -2,8 +2,8 @@ import CustomNotFoundError from '../../../src/errors/custom-not-found-error';
 import { api } from '../../helpers/request';
 import { chapterService } from '../../../src/services/chapter.service';
 import { convertDates } from '../../helpers/convert-dates';
-import mockChapter from '../../fixtures/dtos/chapter/get-chapter-dto';
-import mockChapters from '../../fixtures/dtos/chapter/get-chapters-dto';
+import mockChapter from '../../fixtures/dtos/chapter/get-chapter-by-id-dto';
+import mockChapters from '../../fixtures/query-results/chapter/get-all';
 
 jest.mock('../../../src/services/chapter.service');
 

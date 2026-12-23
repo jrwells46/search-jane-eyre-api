@@ -12,7 +12,7 @@ export const chapterRepository = {
     });
   },
 
-  async getNormalizedParagraphsById(id: string, db: DbClient = prisma) {
+  async getNormalizedParagraphs(id: string, db: DbClient = prisma) {
     interface NormalizedParagraph {
       chapterId: string;
       chapterIndex: number;
@@ -107,5 +107,16 @@ export const chapterRepository = {
       FROM reordered_rows
       ORDER BY index;
     `;
+  },
+
+  async delete(id: string, db: DbClient = prisma) {
+    return await db.chapter.delete({ where: { id } });
+  },
+
+  async shiftByIndex(index: number, db: DbClient = prisma) {
+    await db.chapter.updateMany({
+      where: { index: { gt: index } },
+      data: { index: { decrement: 1 } },
+    });
   },
 };

@@ -1,7 +1,7 @@
 import CustomNotFoundError from '../../../src/errors/custom-not-found-error';
 import { chapterService } from '../../../src/services/chapter.service';
-import mockChapter from '../../fixtures/dtos/chapter/get-chapter-dto';
-import mockNormalizedParagraphs from '../../fixtures/custom-queries/chapter/normalized-paragraphs';
+import mockChapter from '../../fixtures/dtos/chapter/get-chapter-by-id-dto';
+import mockNormalizedParagraphs from '../../fixtures/query-results/chapter/get-normalized-paragraphs';
 import { prisma } from '../../../src/lib/prisma';
 
 jest.mock('../../../src/lib/prisma', () => ({

@@ -37,3 +37,7 @@ export const reorderChapterRules = [
     .isIn(['UP', 'DOWN'])
     .withMessage('Direction must be UP or DOWN'),
 ];
+
+export const deleteChapterRules = [
+  param('id').isUUID().withMessage('Chapter ID must be a UUID'),
+];

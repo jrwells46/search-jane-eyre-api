@@ -2,8 +2,8 @@ import CustomBadRequestError from '../../../src/errors/custom-bad-request.error'
 import CustomNotFoundError from '../../../src/errors/custom-not-found-error';
 import { Direction } from '../../../src/enums/chapter.enums';
 import { chapterService } from '../../../src/services/chapter.service';
-import mockChapters from '../../fixtures/dtos/chapter/get-chapters-dto';
-import mockReorderedChapters from '../../fixtures/dtos/chapter/reorder-chapter-dto';
+import mockChapters from '../../fixtures/query-results/chapter/get-all';
+import mockReorderedChapters from '../../fixtures/query-results/chapter/reorder';
 import { prisma } from '../../../src/lib/prisma';
 
 jest.mock('../../../src/lib/prisma', () => ({
@@ -86,7 +86,7 @@ describe('reorderChapter', () => {
 
   test('attempt to reorder last chapter DOWN', async () => {
     prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
-    prismaMock.chapter.findMany.mockResolvedValue(mockChapters.slice(1));
+    prismaMock.chapter.findMany.mockResolvedValue(mockChapters.slice(-1));
 
     await expect(
       chapterService.reorderChapter(

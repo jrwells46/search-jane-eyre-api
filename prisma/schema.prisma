@@ -51,7 +51,7 @@ model paragraphToken {
   text        String
   termId      String?   @db.Uuid @map("term_id")
   createdAt   DateTime  @default(now()) @map("created_at")
-  paragraph   paragraph @relation(fields: [paragraphId], references: [id])
+  paragraph   paragraph @relation(fields: [paragraphId], references: [id], onDelete: Cascade)
   term        term?     @relation(fields: [termId], references: [id])
 
   @@map("paragraph_token")

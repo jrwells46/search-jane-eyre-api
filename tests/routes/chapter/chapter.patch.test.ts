@@ -3,7 +3,7 @@ import { api } from '../../helpers/request';
 import { chapterService } from '../../../src/services/chapter.service';
 import { convertDates } from '../../helpers/convert-dates';
 import mockChapterText from '../../fixtures/jane-eyre-chapter-i';
-import mockUpdatedChapter from '../../fixtures/dtos/chapter/update-chapter-dto';
+import mockUpdatedChapter from '../../fixtures/query-results/chapter/update';
 
 jest.mock('../../../src/services/chapter.service');
 

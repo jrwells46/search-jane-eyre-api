@@ -1,7 +1,7 @@
 import CustomUnauthorizedError from '../../../src/errors/custom-unauthorized-error';
 import { authService } from '../../../src/services/auth.service';
+import mockUser from '../../fixtures/query-results/user/get-by-username';
 import { prisma } from '../../../src/lib/prisma';
-import type { userModel } from '../../../generated/prisma/models';
 
 jest.mock('../../../src/lib/prisma', () => ({
   prisma: {
@@ -14,15 +14,8 @@ jest.mock('../../../src/lib/prisma', () => ({
 const prismaMock = jest.mocked(prisma);
 
 describe('authenticateUser', () => {
-  const mockUser = {
-    id: '00000000-0000-0000-0000-000000000001',
-    username: 'username',
-    passwordHash:
-      '$2b$10$vOmwgIKBgXu1bQ/HMG2lHu8S357S/Oi3SAX2rb1YBlw0mW3NoSfl6',
-  };
-
   test('generates token upon receiving valid credentials', async () => {
-    prismaMock.user.findUnique.mockResolvedValue(mockUser as userModel);
+    prismaMock.user.findUnique.mockResolvedValue(mockUser);
 
     const result = await authService.authenticateUser('username', 'password');
 
@@ -47,7 +40,7 @@ describe('authenticateUser', () => {
   });
 
   test('throws unauthorized error when password is incorrect', async () => {
-    prismaMock.user.findUnique.mockResolvedValue(mockUser as userModel);
+    prismaMock.user.findUnique.mockResolvedValue(mockUser);
 
     await expect(
       authService.authenticateUser('unknown', 'badpassword'),
