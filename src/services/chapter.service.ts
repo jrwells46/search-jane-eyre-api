@@ -10,15 +10,8 @@ import CustomNotFoundError from '../errors/custom-not-found-error';
 import { Direction } from '../enums/chapter.enums';
 import { Prisma } from '../../generated/prisma/client';
 import { chapterRepository } from '../repositories/chapter.repository';
+import { paragraphService } from './paragraph.service';
 import { prisma } from '../lib/prisma';
-
-const getWordCount = (paragraphText: string) =>
-  paragraphText
-    .trim()
-    .replaceAll(/[^a-zA-Z0-9 —]/gu, '')
-    .replaceAll('——', '__')
-    .replace(/—$/u, '')
-    .split(/[ —]/u).length;
 
 export const chapterService = {
   async getAllChapters(): Promise<GetAllChaptersDto> {
@@ -51,7 +44,7 @@ export const chapterService = {
       .filter((paragraph) => paragraph.length)
       .map((paragraph) => ({
         text: paragraph.trim(),
-        wordCount: getWordCount(paragraph),
+        wordCount: paragraphService.getWordCount(paragraph),
         isVerse: paragraph.at(0) === ' ',
       }));
 

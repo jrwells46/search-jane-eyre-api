@@ -20,7 +20,10 @@ describe('PATCH /chapters/:id', () => {
       .send({ title: 'CHAPTER I - UPDATED' });
     expect(response.status).toBe(201);
     expect(response.body).toEqual(convertDates(mockUpdatedChapter));
-    expect(chapterService.updateChapter).toHaveBeenCalled();
+    expect(chapterService.updateChapter).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      'CHAPTER I - UPDATED',
+    );
   });
 
   test('fails on invalid chapter ID', async () => {
@@ -40,7 +43,10 @@ describe('PATCH /chapters/:id', () => {
       .patch('/chapters/00000000-0000-0000-0000-000000000000')
       .send({ title: 'CHAPTER I - UPDATED' });
     expect(response.status).toBe(404);
-    expect(chapterService.updateChapter).toHaveBeenCalled();
+    expect(chapterService.updateChapter).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      'CHAPTER I - UPDATED',
+    );
   });
 
   test('fails on missing title', async () => {

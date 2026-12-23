@@ -18,7 +18,7 @@ describe('GET /chapters', () => {
     const response = await api.auth.get('/chapters');
     expect(response.status).toBe(200);
     expect(response.body).toEqual(convertDates(mockChapters));
-    expect(chapterService.getAllChapters).toHaveBeenCalled();
+    expect(chapterService.getAllChapters).toHaveBeenCalledWith();
   });
 });
 
@@ -31,7 +31,9 @@ describe('GET /chapters/:id', () => {
     );
     expect(response.status).toBe(200);
     expect(response.body).toEqual(convertDates(mockChapter));
-    expect(chapterService.getChapterById).toHaveBeenCalled();
+    expect(chapterService.getChapterById).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+    );
   });
 
   test('fails on invalid chapter ID', async () => {
@@ -51,6 +53,8 @@ describe('GET /chapters/:id', () => {
       '/chapters/00000000-0000-0000-0000-000000000000',
     );
     expect(response.status).toBe(404);
-    expect(chapterService.getChapterById).toHaveBeenCalled();
+    expect(chapterService.getChapterById).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+    );
   });
 });
