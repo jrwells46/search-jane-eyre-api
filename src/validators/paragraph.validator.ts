@@ -14,6 +14,15 @@ export const createParagraphRules = [
   ),
 ];
 
+export const reorderParagraphRules = [
+  param('chapterId').isUUID().withMessage('Chapter ID must be a UUID'),
+  param('id').isUUID().withMessage('Paragraph ID must be a UUID'),
+  param('direction')
+    .toUpperCase()
+    .isIn(['UP', 'DOWN'])
+    .withMessage('Direction must be UP or DOWN'),
+];
+
 export const deleteParagraphRules = [
   param('chapterId').isUUID().withMessage('Chapter ID must be a UUID'),
   param('id').isUUID().withMessage('Paragraph ID must be a UUID'),

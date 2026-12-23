@@ -1,6 +1,9 @@
 import type { CreateParagraphDto } from '../dtos/paragraph.dto.js';
+import CustomBadRequestError from '../errors/custom-bad-request.error';
 import CustomNotFoundError from '../errors/custom-not-found-error';
+import { Direction } from '../enums/paragraph.enums';
 import { Prisma } from '../../generated/prisma/client';
+import type { ReorderParagraphDto } from '../dtos/paragraph.dto';
 import { paragraphRepository } from '../repositories/paragraph.repository';
 import { prisma } from '../lib/prisma';
 
@@ -41,6 +44,45 @@ export const paragraphService = {
         }
         throw error;
       }
+    });
+  },
+
+  async reorderParagraph(
+    chapterId: string,
+    id: string,
+    direction: Direction,
+  ): Promise<ReorderParagraphDto> {
+    return await prisma.$transaction(async (tx) => {
+      const paragraphs = await paragraphRepository.getAdjacent(
+        chapterId,
+        id,
+        direction,
+        tx,
+      );
+
+      if (paragraphs.length === 0) {
+        throw new CustomNotFoundError(
+          `Paragraph with chapterId ${chapterId} and id ${id} not found`,
+        );
+      }
+
+      if (paragraphs.length === 1 && direction === Direction.Up) {
+        throw new CustomBadRequestError(
+          'First paragraph in list cannot be reordered UP',
+        );
+      }
+
+      if (paragraphs.length === 1 && direction === Direction.Down) {
+        throw new CustomBadRequestError(
+          'Last paragraph in list cannot be reordered DOWN',
+        );
+      }
+
+      return await paragraphRepository.reorder(
+        paragraphs[0].id,
+        paragraphs[1].id,
+        tx,
+      );
     });
   },
 

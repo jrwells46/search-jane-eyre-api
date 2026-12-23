@@ -1,6 +1,6 @@
 import CustomNotFoundError from '../../../src/errors/custom-not-found-error';
 import { Prisma } from '../../../generated/prisma/client';
-import mockCreatedParagraph from '../../fixtures/query-results/paragraphs/create';
+import mockCreatedParagraph from '../../fixtures/query-results/paragraph/create';
 import mockParagraphText from '../../fixtures/jane-eyre-paragraph';
 import { paragraphService } from '../../../src/services/paragraph.service';
 import { prisma } from '../../../src/lib/prisma';

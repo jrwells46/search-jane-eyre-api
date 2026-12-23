@@ -6,3 +6,5 @@ import type {
 export type CreateParagraphDto = paragraphModel & {
   paragraphTokens: paragraphTokenModel[];
 };
+
+export type ReorderParagraphDto = paragraphModel[];
