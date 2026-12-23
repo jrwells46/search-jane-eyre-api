@@ -1,4 +1,4 @@
-import type { Direction } from '../enums/paragraph.enums.js';
+import type { Direction } from '../enums/paragraph.enums';
 import type { RequestHandler } from 'express';
 import { paragraphService } from '../services/paragraph.service';
 
