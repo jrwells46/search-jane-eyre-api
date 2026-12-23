@@ -1,6 +1,7 @@
 import * as controller from '../controllers/chapter.controller';
 import {
   createChapterRules,
+  deleteChapterRules,
   getChapterRules,
   reorderChapterRules,
   updateChapterRules,
@@ -26,6 +27,13 @@ chapterRouter.post(
   reorderChapterRules,
   validate,
   controller.reorderChapter,
+);
+
+chapterRouter.delete(
+  '/:id',
+  deleteChapterRules,
+  validate,
+  controller.deleteChapter,
 );
 
 export default chapterRouter;

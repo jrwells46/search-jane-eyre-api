@@ -19,7 +19,7 @@ const prismaMock = jest.mocked(prisma);
 beforeEach(() => jest.clearAllMocks());
 
 describe('deleteParagraphById', () => {
-  test('paragraph with ID successfully deleted and subsequent chapters shifted', async () => {
+  test('paragraph with ID successfully deleted and subsequent paragraphs shifted', async () => {
     prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
     prismaMock.paragraph.delete.mockResolvedValue(mockParagraph);
     prismaMock.paragraph.updateMany.mockResolvedValue({ count: 2 });

@@ -105,4 +105,26 @@ export const chapterService = {
       );
     });
   },
+
+  async deleteChapter(id: string): Promise<void> {
+    await prisma.$transaction(async (tx) => {
+      try {
+        const chapter = await chapterRepository.delete(id, tx);
+        await chapterRepository.shiftByIndex(chapter.index, tx);
+      } catch (error) {
+        if (error instanceof Prisma.PrismaClientKnownRequestError) {
+          if (error.code === 'P2025') {
+            throw new CustomNotFoundError(`Chapter with id ${id} not found`);
+          }
+
+          if (error.code === 'P2003') {
+            throw new CustomBadRequestError(
+              `Chapter with id ${id} still has underlying paragraphs`,
+            );
+          }
+        }
+        throw error;
+      }
+    });
+  },
 };

@@ -34,3 +34,9 @@ export const reorderChapter: RequestHandler = async (req, res) => {
   );
   res.status(201).json(chapters);
 };
+
+export const deleteChapter: RequestHandler = async (req, res) => {
+  const { id } = req.params;
+  await chapterService.deleteChapter(id as string);
+  res.sendStatus(204);
+};
