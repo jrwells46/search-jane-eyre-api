@@ -22,7 +22,10 @@ describe('POST /chapters', () => {
     });
     expect(response.status).toBe(201);
     expect(response.body).toEqual(convertDates(mockCreatedChapter));
-    expect(chapterService.createChapter).toHaveBeenCalled();
+    expect(chapterService.createChapter).toHaveBeenCalledWith(
+      'CHAPTER I',
+      mockChapterText,
+    );
   });
 
   test('fails on missing title', async () => {
@@ -61,7 +64,10 @@ describe('POST /chapters/:id/reorder/:direction', () => {
     );
     expect(response.status).toBe(201);
     expect(response.body).toEqual(convertDates(mockChapters));
-    expect(chapterService.reorderChapter).toHaveBeenCalled();
+    expect(chapterService.reorderChapter).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      'UP',
+    );
   });
 
   test('calls chapterService.reorderChapter with DOWN and returns chapter list', async () => {
@@ -72,7 +78,10 @@ describe('POST /chapters/:id/reorder/:direction', () => {
     );
     expect(response.status).toBe(201);
     expect(response.body).toEqual(convertDates(mockChapters));
-    expect(chapterService.reorderChapter).toHaveBeenCalled();
+    expect(chapterService.reorderChapter).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      'DOWN',
+    );
   });
 
   test('calls chapterService.reorderChapter with up and returns chapter list', async () => {
@@ -83,7 +92,10 @@ describe('POST /chapters/:id/reorder/:direction', () => {
     );
     expect(response.status).toBe(201);
     expect(response.body).toEqual(convertDates(mockChapters));
-    expect(chapterService.reorderChapter).toHaveBeenCalled();
+    expect(chapterService.reorderChapter).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      'UP',
+    );
   });
 
   test('calls chapterService.reorderChapter with down and returns chapter list', async () => {
@@ -94,7 +106,10 @@ describe('POST /chapters/:id/reorder/:direction', () => {
     );
     expect(response.status).toBe(201);
     expect(response.body).toEqual(convertDates(mockChapters));
-    expect(chapterService.reorderChapter).toHaveBeenCalled();
+    expect(chapterService.reorderChapter).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      'DOWN',
+    );
   });
 
   test('fails on invalid chapter ID', async () => {
@@ -114,7 +129,10 @@ describe('POST /chapters/:id/reorder/:direction', () => {
       '/chapters/00000000-0000-0000-0000-000000000000/reorder/UP',
     );
     expect(response.status).toBe(404);
-    expect(chapterService.reorderChapter).toHaveBeenCalled();
+    expect(chapterService.reorderChapter).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      'UP',
+    );
   });
 
   test('fails when direction is not up or down', async () => {

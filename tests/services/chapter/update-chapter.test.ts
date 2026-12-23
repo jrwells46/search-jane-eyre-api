@@ -17,7 +17,7 @@ const prismaMock = jest.mocked(prisma);
 beforeEach(() => jest.clearAllMocks());
 
 describe('updateChapter', () => {
-  test('chapter with ID successfully returned', async () => {
+  test('chapter successfully updated', async () => {
     prismaMock.chapter.update.mockResolvedValue(mockUpdatedChapter);
 
     const result = await chapterService.updateChapter(

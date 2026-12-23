@@ -1,9 +1,19 @@
 import * as controller from '../controllers/paragraph.controller';
+import {
+  createParagraphRules,
+  deleteParagraphRules,
+} from '../validators/paragraph.validator';
 import { Router } from 'express';
-import { deleteParagraphRules } from '../validators/paragraph.validator';
 import validate from '../middleware/validate';
 
 const paragraphRouter = Router({ mergeParams: true });
+
+paragraphRouter.post(
+  '/',
+  createParagraphRules,
+  validate,
+  controller.createParagraph,
+);
 
 paragraphRouter.delete(
   '/:id',

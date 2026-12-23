@@ -18,7 +18,7 @@ const protectedEndpoints: { path: string; method: HttpMethod }[] = [
   { path: `/chapters/${UUID}`, method: 'patch' },
   { path: `/chapters/${UUID}`, method: 'delete' },
   { path: `/chapters/${UUID}/reorder/UP`, method: 'post' },
-  // { path: `/chapters/${UUID}/paragraphs`, method: 'post' },
+  { path: `/chapters/${UUID}/paragraphs`, method: 'post' },
   { path: `/chapters/${UUID}/paragraphs/${UUID}`, method: 'delete' },
   // { path: `/chapters/${UUID}/paragraphs/${UUID}/reorder/UP`, method: 'post' },
   // { path: '/paragraph-tokens/:id/tokenize', method: 'post' },

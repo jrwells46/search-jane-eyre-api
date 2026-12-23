@@ -18,7 +18,7 @@ const prismaMock = jest.mocked(prisma);
 beforeEach(() => jest.clearAllMocks());
 
 describe('createChapter', () => {
-  test('chapter with ID successfully returned', async () => {
+  test('chapter successfully created', async () => {
     prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
     prismaMock.chapter.count.mockResolvedValue(0);
     prismaMock.chapter.create.mockResolvedValue(mockCreatedChapter);
