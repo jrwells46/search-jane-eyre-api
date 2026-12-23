@@ -1,4 +1,6 @@
 import type { DbClient } from '../types/prisma';
+import { Direction } from '../enums/paragraph.enums';
+import type { paragraphModel } from '../../generated/prisma/models';
 import { prisma } from '../lib/prisma';
 
 export const paragraphRepository = {
@@ -33,6 +35,38 @@ export const paragraphRepository = {
         paragraphTokens: true,
       },
     });
+  },
+
+  async getAdjacent(
+    chapterId: string,
+    id: string,
+    direction: Direction,
+    db: DbClient = prisma,
+  ) {
+    return await db.paragraph.findMany({
+      take: direction === Direction.Up ? -2 : 2,
+      where: { chapterId },
+      cursor: { id },
+      select: { id: true },
+      orderBy: [{ index: 'asc' }, { id: 'asc' }],
+    });
+  },
+
+  async reorder(firstId: string, secondId: string, db: DbClient = prisma) {
+    return await db.$queryRaw<paragraphModel[]>`
+      WITH reordered_rows AS (
+        UPDATE paragraph 
+        SET index = CASE
+          WHEN id = ${firstId} then index + 1
+          WHEN id = ${secondId} then index - 1
+        END
+        WHERE id in (${firstId}, ${secondId})
+        RETURNING id, chapter_id, index, word_count, is_verse, created_at
+      )
+      SELECT *
+      FROM reordered_rows
+      ORDER BY index;
+    `;
   },
 
   async delete(chapterId: string, id: string, db: DbClient = prisma) {
