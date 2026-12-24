@@ -68,11 +68,14 @@ const getExistingWordList = async (db: DbClient) => {
   return existingWords.map((word) => word.text);
 };
 
-const compare = (list: string[], against: string[], batch: number) =>
-  [...new Set(list)]
-    .filter((word) => !new Set(against).has(word))
+const compare = (list: string[], against: string[], batch: number) => {
+  const againstSet = new Set(against);
+
+  return [...new Set(list)]
+    .filter((word) => !againstSet.has(word))
     .toSorted()
     .slice(0, batch);
+};
 
 export const wordService = {
   async generateWords(batch: number): Promise<GenerateWordsDto> {
@@ -92,8 +95,8 @@ export const wordService = {
   async pruneWords(batch: number): Promise<GenerateWordsDto> {
     return await prisma.$transaction(async (tx) => {
       const wordsToDelete = compare(
-        await getAllWordsFromParagraphTokens(tx),
         await getExistingWordList(tx),
+        await getAllWordsFromParagraphTokens(tx),
         batch,
       );
 
