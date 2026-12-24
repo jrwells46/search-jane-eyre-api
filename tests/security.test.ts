@@ -29,7 +29,7 @@ const protectedEndpoints: { path: string; method: HttpMethod }[] = [
   // { path: '/terms/:id', method: 'delete' },
   // { path: '/words', method: 'get' },
   // { path: '/words/:id', method: 'patch' },
-  // { path: '/words/prune', method: 'post' },
+  { path: '/words/prune', method: 'post' },
   { path: '/words/generate', method: 'post' },
 ];
 

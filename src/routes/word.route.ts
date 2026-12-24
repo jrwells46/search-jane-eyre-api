@@ -1,15 +1,22 @@
 import * as controller from '../controllers/word.controller';
 import { Router } from 'express';
-import { generateWordsRules } from '../validators/word.validator';
+import { generateOrPruneWordsRules } from '../validators/word.validator';
 import validate from '../middleware/validate';
 
 const wordRouter = Router();
 
 wordRouter.post(
   '/generate',
-  generateWordsRules,
+  generateOrPruneWordsRules,
   validate,
   controller.generateWords,
+);
+
+wordRouter.post(
+  '/prune',
+  generateOrPruneWordsRules,
+  validate,
+  controller.pruneWords,
 );
 
 export default wordRouter;

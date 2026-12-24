@@ -1,6 +1,6 @@
 import { body, checkExact } from 'express-validator';
 
-export const generateWordsRules = [
+export const generateOrPruneWordsRules = [
   checkExact(
     [
       body('batch')
