@@ -29,7 +29,7 @@ describe('pruneWords', () => {
   test('words successfully deleted in batch', async () => {
     prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
     prismaMock.paragraphToken.findMany.mockResolvedValue(
-      mockParagraphs.slice(0, 2) as paragraphTokenModel[],
+      mockParagraphs as paragraphTokenModel[],
     );
     prismaMock.word.findMany.mockResolvedValue(mockWords as wordModel[]);
     prismaMock.$queryRaw.mockResolvedValue(mockPrunedWords);
