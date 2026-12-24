@@ -4,4 +4,5 @@ export default [
   { text: 'AS' },
   { text: 'BEEN' },
   { text: 'BY' },
+  { text: 'EXTRA' },
 ];
