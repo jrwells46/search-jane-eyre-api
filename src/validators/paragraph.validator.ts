@@ -5,7 +5,11 @@ export const createParagraphRules = [
     [
       param('chapterId').isUUID().withMessage('Chapter ID must be a UUID'),
       body('text').trim().notEmpty().withMessage('Text is required'),
-      body('isVerse').notEmpty().isBoolean().withMessage('isVerse is required'),
+      body('isVerse')
+        .notEmpty()
+        .withMessage('isVerse is required')
+        .isBoolean()
+        .withMessage('isVerse must be a boolean'),
     ],
     {
       locations: ['body'],
