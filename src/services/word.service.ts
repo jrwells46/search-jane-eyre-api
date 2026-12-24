@@ -47,7 +47,7 @@ export const wordService = {
         )
         // Preserve words "censored" by two consecutive em-dashes
         .map((paragraph) => paragraph.replaceAll('——', '__'))
-        // Remove all non-preserved punctuation (besides hyphens and em-dashes)
+        // Remove most other non-preserved punctuation
         .map((paragraph) => paragraph.replaceAll(/[^\w\p{L}\s£&—-]/gu, ''))
         // Remove delimiter characters from beginning and end
         .map((paragraph) => paragraph.replaceAll(/^—|—$/gu, '').trim())
