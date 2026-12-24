@@ -8,6 +8,7 @@ import authRouter from './routes/auth.route';
 import chapterRouter from './routes/chapter.route';
 import paragraphRouter from './routes/paragraph.route';
 import verifyJWT from './middleware/verify-jwt';
+import wordRouter from './routes/word.route';
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use(verifyJWT);
 
 app.use('/chapters', chapterRouter);
 app.use('/chapters/:chapterId/paragraphs', paragraphRouter);
+app.use('/words', wordRouter);
 
 app.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
   const status = err instanceof CustomError ? err.statusCode : 500;

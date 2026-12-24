@@ -23,7 +23,8 @@
     "one-var": "off",
     "oxc/no-optional-chaining": "off",
     "sort-keys": "off",
-    "typescript/explicit-module-boundary-types": "off"
+    "typescript/explicit-module-boundary-types": "off",
+    "unicorn/no-array-for-each": "off"
   },
   "overrides": [
     {

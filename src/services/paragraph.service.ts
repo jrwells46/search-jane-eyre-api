@@ -1,9 +1,11 @@
-import type { CreateParagraphDto } from '../dtos/paragraph.dto.js';
+import type {
+  CreateParagraphDto,
+  ReorderParagraphDto,
+} from '../dtos/paragraph.dto';
 import CustomBadRequestError from '../errors/custom-bad-request.error';
 import CustomNotFoundError from '../errors/custom-not-found-error';
 import { Direction } from '../enums/paragraph.enums';
 import { Prisma } from '../../generated/prisma/client';
-import type { ReorderParagraphDto } from '../dtos/paragraph.dto';
 import { paragraphRepository } from '../repositories/paragraph.repository';
 import { prisma } from '../lib/prisma';
 

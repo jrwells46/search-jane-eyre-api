@@ -75,7 +75,7 @@ model user {
 
 model word {
   id        String     @id @default(uuid()) @db.Uuid
-  text      String     @db.VarChar(255)
+  text      String     @unique @db.VarChar(255)
   status    WordStatus @default(NEW)
   createdAt DateTime   @default(now()) @map("created_at")
 }
