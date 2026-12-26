@@ -24,3 +24,10 @@ export const pruneWords: RequestHandler = async (req, res) => {
   const words = await wordService.pruneWords(batch);
   res.status(201).json(words);
 };
+
+export const updateWord: RequestHandler = async (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body;
+  const word = await wordService.updateWord(id as string, status);
+  res.status(201).json(word);
+};

@@ -2,6 +2,7 @@ import * as controller from '../controllers/word.controller';
 import {
   generateOrPruneWordsRules,
   searchWordsRules,
+  updateWordRules,
 } from '../validators/word.validator';
 import { Router } from 'express';
 import validate from '../middleware/validate';
@@ -23,5 +24,7 @@ wordRouter.post(
   validate,
   controller.pruneWords,
 );
+
+wordRouter.patch('/:id', updateWordRules, validate, controller.updateWord);
 
 export default wordRouter;

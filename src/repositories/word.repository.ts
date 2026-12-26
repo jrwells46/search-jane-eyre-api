@@ -39,4 +39,11 @@ export const wordRepository = {
       RETURNING id, "text", "status", created_at;
     `;
   },
+
+  async update(id: string, status: WordStatus, db: DbClient = prisma) {
+    return await db.word.update({
+      where: { id },
+      data: { status },
+    });
+  },
 };
