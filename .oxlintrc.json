@@ -22,6 +22,7 @@
     "no-undefined": "off",
     "one-var": "off",
     "oxc/no-optional-chaining": "off",
+    "oxc/no-rest-spread-properties": "off",
     "sort-keys": "off",
     "typescript/explicit-module-boundary-types": "off",
     "unicorn/no-array-for-each": "off"
@@ -31,6 +32,7 @@
       "files": ["**/*.test.ts"],
       "rules": {
         "max-lines-per-function": "off",
+        "max-statements": "off",
         "unicorn/max-nested-calls": "off"
       }
     },

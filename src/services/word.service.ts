@@ -1,5 +1,10 @@
+import type {
+  GenerateWordsDto,
+  PruneWordsDto,
+  SearchWordsDto,
+} from '../dtos/word.dto';
 import type { DbClient } from '../types/prisma';
-import type { GenerateWordsDto } from '../dtos/word.dto';
+import type { WordStatus } from '../../generated/prisma/enums';
 import { paragraphTokenRepository } from '../repositories/paragraph-token.repository';
 import { prisma } from '../lib/prisma';
 import { wordRepository } from '../repositories/word.repository';
@@ -77,6 +82,14 @@ const compare = (list: string[], against: string[], batch: number) => {
 };
 
 export const wordService = {
+  async searchWords(
+    query: string,
+    batch: number,
+    status: WordStatus | null,
+  ): Promise<SearchWordsDto> {
+    return await wordRepository.search(query, batch, status);
+  },
+
   async generateWords(batch: number): Promise<GenerateWordsDto> {
     return await prisma.$transaction(async (tx) => {
       const wordsToInsert = compare(
@@ -91,7 +104,7 @@ export const wordService = {
     });
   },
 
-  async pruneWords(batch: number): Promise<GenerateWordsDto> {
+  async pruneWords(batch: number): Promise<PruneWordsDto> {
     return await prisma.$transaction(async (tx) => {
       const wordsToDelete = compare(
         await getExistingWordList(tx),

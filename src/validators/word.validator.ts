@@ -1,4 +1,24 @@
-import { body, checkExact } from 'express-validator';
+import { body, checkExact, query } from 'express-validator';
+
+export const searchWordsRules = [
+  query('query')
+    .default('')
+    .isString()
+    .withMessage('Search query must be a string')
+    .isLength({ max: 100 })
+    .withMessage('Search query must be 100 characters or less')
+    .toUpperCase(),
+  query('batch')
+    .default(20)
+    .isInt({ min: 1 })
+    .withMessage('Batch must be a positive integer')
+    .toInt(),
+  query('status')
+    .default(null)
+    .toUpperCase()
+    .isIn(['NEW', 'CATEGORIZABLE', 'NONCATEGORIZABLE', null])
+    .withMessage('Status must be one of: NEW, CATEGORIZABLE, NONCATEGORIZABLE'),
+];
 
 export const generateOrPruneWordsRules = [
   checkExact(

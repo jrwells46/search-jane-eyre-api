@@ -1,9 +1,27 @@
+import { Prisma, type WordStatus } from '../../generated/prisma/client';
 import type { DbClient } from '../types/prisma';
-import { Prisma } from '../../generated/prisma/client';
 import { prisma } from '../lib/prisma';
 import type { wordModel } from '../../generated/prisma/models';
 
 export const wordRepository = {
+  async search(
+    query: string,
+    batch: number,
+    status: WordStatus | null,
+    db: DbClient = prisma,
+  ) {
+    return await db.word.findMany({
+      take: batch,
+      where: {
+        text: { contains: query },
+        ...(status && { status }),
+      },
+      orderBy: {
+        text: 'asc',
+      },
+    });
+  },
+
   async getAllText(db: DbClient = prisma) {
     return await db.word.findMany({ select: { text: true } });
   },

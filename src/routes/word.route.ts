@@ -1,9 +1,14 @@
 import * as controller from '../controllers/word.controller';
+import {
+  generateOrPruneWordsRules,
+  searchWordsRules,
+} from '../validators/word.validator';
 import { Router } from 'express';
-import { generateOrPruneWordsRules } from '../validators/word.validator';
 import validate from '../middleware/validate';
 
 const wordRouter = Router();
+
+wordRouter.get('/', searchWordsRules, validate, controller.searchWords);
 
 wordRouter.post(
   '/generate',
