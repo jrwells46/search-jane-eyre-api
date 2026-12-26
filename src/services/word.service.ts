@@ -2,8 +2,11 @@ import type {
   GenerateWordsDto,
   PruneWordsDto,
   SearchWordsDto,
+  UpdateWordDto,
 } from '../dtos/word.dto';
+import CustomNotFoundError from '../errors/custom-not-found-error';
 import type { DbClient } from '../types/prisma';
+import { Prisma } from '../../generated/prisma/client';
 import type { WordStatus } from '../../generated/prisma/enums';
 import { paragraphTokenRepository } from '../repositories/paragraph-token.repository';
 import { prisma } from '../lib/prisma';
@@ -116,5 +119,19 @@ export const wordService = {
         ? await wordRepository.delete(wordsToDelete, tx)
         : [];
     });
+  },
+
+  async updateWord(id: string, status: WordStatus): Promise<UpdateWordDto> {
+    try {
+      return await wordRepository.update(id, status);
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new CustomNotFoundError(`Word with id ${id} not found`);
+      }
+      throw error;
+    }
   },
 };

@@ -1,4 +1,4 @@
-import { body, checkExact, query } from 'express-validator';
+import { body, checkExact, param, query } from 'express-validator';
 
 export const searchWordsRules = [
   query('query')
@@ -32,6 +32,23 @@ export const generateOrPruneWordsRules = [
     {
       locations: ['body'],
       message: 'Only batch field is expected in request body',
+    },
+  ),
+];
+
+export const updateWordRules = [
+  checkExact(
+    [
+      param('id').isUUID().withMessage('Word ID must be a UUID'),
+      body('status')
+        .isIn(['NEW', 'CATEGORIZABLE', 'NONCATEGORIZABLE'])
+        .withMessage(
+          'Status must be one of: NEW, CATEGORIZABLE, NONCATEGORIZABLE',
+        ),
+    ],
+    {
+      locations: ['body'],
+      message: 'Only status field is expected in request body',
     },
   ),
 ];
