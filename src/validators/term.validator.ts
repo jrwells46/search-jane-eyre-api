@@ -1,4 +1,18 @@
-import { body, checkExact } from 'express-validator';
+import { body, checkExact, param, query } from 'express-validator';
+
+export const getTermByIdRules = [
+  param('id').isUUID().withMessage('Term ID must be a UUID'),
+  query('batch')
+    .default(20)
+    .isInt({ min: 1 })
+    .withMessage('Batch must be a positive integer')
+    .toInt(),
+  query('link')
+    .default('ALL')
+    .toUpperCase()
+    .isIn(['TERM', 'ANY', 'NONE', 'ALL'])
+    .withMessage('link must be one of: TERM, ANY, NONE, ALL'),
+];
 
 export const createTermRules = [
   checkExact(

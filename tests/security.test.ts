@@ -24,7 +24,7 @@ const protectedEndpoints: { path: string; method: HttpMethod }[] = [
   // { path: '/paragraph-tokens/:id/tokenize', method: 'post' },
   // { path: '/paragraph-tokens/:id/detokenize', method: 'post' },
   { path: '/terms', method: 'post' },
-  // { path: '/terms/:id', method: 'get' },
+  { path: '/terms/:id', method: 'get' },
   // { path: '/terms/:id', method: 'patch' },
   // { path: '/terms/:id', method: 'delete' },
   { path: '/words', method: 'get' },

@@ -1,5 +1,18 @@
+import type { LinkType } from '../enums/term.enums';
 import type { RequestHandler } from 'express';
+import { matchedData } from 'express-validator';
 import { termService } from '../services/term.service';
+
+export const getTermById: RequestHandler = async (req, res) => {
+  const { id } = req.params;
+  const { link, batch } = matchedData(req);
+  const term = await termService.getTermById(
+    id as string,
+    link as LinkType,
+    Number(batch),
+  );
+  res.json(term);
+};
 
 export const createTerm: RequestHandler = async (req, res) => {
   const { categoryId, text } = req.body;
