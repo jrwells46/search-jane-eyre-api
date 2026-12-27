@@ -8,6 +8,7 @@ import authRouter from './routes/auth.route';
 import categoryRouter from './routes/category.route';
 import chapterRouter from './routes/chapter.route';
 import paragraphRouter from './routes/paragraph.route';
+import termRouter from './routes/term.route';
 import verifyJWT from './middleware/verify-jwt';
 import wordRouter from './routes/word.route';
 
@@ -22,6 +23,7 @@ app.use(verifyJWT);
 app.use('/categories', categoryRouter);
 app.use('/chapters', chapterRouter);
 app.use('/chapters/:chapterId/paragraphs', paragraphRouter);
+app.use('/terms', termRouter);
 app.use('/words', wordRouter);
 
 app.use((err: Error, req: Request, res: Response, _next: NextFunction) => {

@@ -7,4 +7,10 @@ export const termRepository = {
       where: { categoryId: categoryId ?? undefined },
     });
   },
+
+  async create(categoryId: string, text: string, db: DbClient = prisma) {
+    return await db.term.create({
+      data: { categoryId, text },
+    });
+  },
 };

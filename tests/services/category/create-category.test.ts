@@ -111,4 +111,33 @@ describe('createCategory', () => {
     });
     expect(prismaMock.category.create).not.toHaveBeenCalledWith();
   });
+
+  test('category with same name and parent ID exists', async () => {
+    prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
+    prismaMock.term.count.mockResolvedValue(0);
+    prismaMock.category.create.mockImplementation(() => {
+      throw new Prisma.PrismaClientKnownRequestError(
+        'Invalid `prisma.category.create()` invocation',
+        { code: 'P2002', clientVersion: '7.10.1' },
+      );
+    });
+
+    await expect(
+      categoryService.createCategory(
+        'Characters',
+        '00000000-0000-0000-0000-000000000000',
+      ),
+    ).rejects.toThrow(CustomBadRequestError);
+
+    expect(prismaMock.$transaction).toHaveBeenCalled();
+    expect(prismaMock.term.count).toHaveBeenCalledWith({
+      where: { categoryId: '00000000-0000-0000-0000-000000000000' },
+    });
+    expect(prismaMock.category.create).toHaveBeenCalledWith({
+      data: {
+        name: 'Characters',
+        parentId: '00000000-0000-0000-0000-000000000000',
+      },
+    });
+  });
 });
