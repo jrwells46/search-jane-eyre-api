@@ -23,6 +23,8 @@ model category {
   parent    category?  @relation("CategoryTree", fields: [parentId], references: [id])
   children  category[] @relation("CategoryTree")
   terms     term[]
+
+  @@unique([name, parentId])
 }
 
 model chapter {
@@ -64,6 +66,8 @@ model term {
   createdAt       DateTime         @default(now()) @map("created_at")
   category        category         @relation(fields: [categoryId], references: [id])
   paragraphTokens paragraphToken[]
+
+  @@unique([categoryId, text])
 }
 
 model user {

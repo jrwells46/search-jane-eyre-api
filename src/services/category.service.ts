@@ -6,6 +6,26 @@ import { categoryRepository } from '../repositories/category.repository';
 import { prisma } from '../lib/prisma';
 import { termRepository } from '../repositories/term.repository';
 
+const handlePrismaErrors = (
+  error: unknown,
+  name: string,
+  parentId: string | null,
+) => {
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error.code === 'P2002') {
+      throw new CustomBadRequestError(
+        `Category with name ${name} and parentCategoryId ${parentId} already exist`,
+      );
+    }
+
+    if (error.code === 'P2003') {
+      throw new CustomNotFoundError(
+        `Parent category with id ${parentId} does not exist`,
+      );
+    }
+  }
+};
+
 export const categoryService = {
   async createCategory(
     name: string,
@@ -23,14 +43,7 @@ export const categoryService = {
 
         return await categoryRepository.create(name, parentId, tx);
       } catch (error) {
-        if (
-          error instanceof Prisma.PrismaClientKnownRequestError &&
-          error.code === 'P2003'
-        ) {
-          throw new CustomNotFoundError(
-            `Parent category with id ${[parentId]} does not exist`,
-          );
-        }
+        handlePrismaErrors(error, name, parentId);
         throw error;
       }
     });

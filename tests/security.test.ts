@@ -23,7 +23,7 @@ const protectedEndpoints: { path: string; method: HttpMethod }[] = [
   { path: `/chapters/${UUID}/paragraphs/${UUID}/reorder/UP`, method: 'post' },
   // { path: '/paragraph-tokens/:id/tokenize', method: 'post' },
   // { path: '/paragraph-tokens/:id/detokenize', method: 'post' },
-  // { path: '/terms', method: 'post' },
+  { path: '/terms', method: 'post' },
   // { path: '/terms/:id', method: 'get' },
   // { path: '/terms/:id', method: 'patch' },
   // { path: '/terms/:id', method: 'delete' },
