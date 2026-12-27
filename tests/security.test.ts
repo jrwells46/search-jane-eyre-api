@@ -9,7 +9,7 @@ const UUID = '00000000-0000-0000-0000-000000000000';
 
 const protectedEndpoints: { path: string; method: HttpMethod }[] = [
   // { path: '/categories', method: 'get' },
-  // { path: '/categories', method: 'post' },
+  { path: '/categories', method: 'post' },
   // { path: '/categories/:id', method: 'put' },
   // { path: '/categories/:id', method: 'delete' },
   { path: '/chapters', method: 'get' },
