@@ -5,6 +5,7 @@ import express, {
 } from 'express';
 import CustomError from './errors/custom-error';
 import authRouter from './routes/auth.route';
+import categoryRouter from './routes/category.route';
 import chapterRouter from './routes/chapter.route';
 import paragraphRouter from './routes/paragraph.route';
 import verifyJWT from './middleware/verify-jwt';
@@ -18,6 +19,7 @@ app.use('/auth', authRouter);
 
 app.use(verifyJWT);
 
+app.use('/categories', categoryRouter);
 app.use('/chapters', chapterRouter);
 app.use('/chapters/:chapterId/paragraphs', paragraphRouter);
 app.use('/words', wordRouter);
