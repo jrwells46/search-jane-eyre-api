@@ -1,8 +1,10 @@
-import type { CreateTermDto } from '../dtos/term.dto';
+import type { CreateTermDto, GetTermByIdDto } from '../dtos/term.dto';
 import CustomBadRequestError from '../errors/custom-bad-request.error';
 import CustomNotFoundError from '../errors/custom-not-found-error';
+import type { LinkType } from '../enums/term.enums';
 import { Prisma } from '../../generated/prisma/client';
 import { categoryRepository } from '../repositories/category.repository';
+import { paragraphRepository } from '../repositories/paragraph.repository';
 import { prisma } from '../lib/prisma';
 import { termRepository } from '../repositories/term.repository';
 
@@ -27,6 +29,28 @@ const handlePrismaErrors = (
 };
 
 export const termService = {
+  async getTermById(
+    id: string,
+    linkType: LinkType,
+    batch: number,
+  ): Promise<GetTermByIdDto> {
+    return await prisma.$transaction(async (tx) => {
+      const term = await termRepository.getById(id, tx);
+
+      if (!term) {
+        throw new CustomNotFoundError(`Term with id ${id} does not exist`);
+      }
+
+      const paragraphs = await paragraphRepository.getMatchesByTerm(
+        term.text,
+        batch,
+        tx,
+      );
+
+      return { ...term, paragraphs };
+    });
+  },
+
   async createTerm(categoryId: string, text: string): Promise<CreateTermDto> {
     return await prisma.$transaction(async (tx) => {
       try {

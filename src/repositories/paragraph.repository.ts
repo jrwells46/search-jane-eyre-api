@@ -8,6 +8,27 @@ export const paragraphRepository = {
     return await db.paragraph.count({ where: { chapterId } });
   },
 
+  async getMatchesByTerm(term: string, batch: number, db: DbClient = prisma) {
+    interface NormalizedParagraph {
+      id: string;
+      chapterTitle: string;
+      text: string;
+    }
+
+    return await db.$queryRaw<NormalizedParagraph[]>`
+      SELECT p.id AS "id",
+             c.title AS "chapterTitle",
+             STRING_AGG(pt.text, '' ORDER BY pt.index ASC) AS "text"
+      FROM chapter c
+      JOIN paragraph p ON c.id = p.chapter_id
+      JOIN paragraph_token pt ON p.id = pt.paragraph_id
+      WHERE pt.text ~* ('\\y' || ${term}::text || '\\y')
+      GROUP BY c.index, c.title, p.id, p.index
+      ORDER BY c.index, p.index
+      LIMIT ${batch};
+    `;
+  },
+
   async create(
     paragraphData: {
       chapterId: string;

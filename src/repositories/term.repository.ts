@@ -8,6 +8,10 @@ export const termRepository = {
     });
   },
 
+  async getById(id: string, db: DbClient = prisma) {
+    return await db.term.findUnique({ where: { id } });
+  },
+
   async create(categoryId: string, text: string, db: DbClient = prisma) {
     return await db.term.create({
       data: { categoryId, text },
