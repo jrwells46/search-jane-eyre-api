@@ -35,19 +35,35 @@ export const termService = {
     batch: number,
   ): Promise<GetTermByIdDto> {
     return await prisma.$transaction(async (tx) => {
-      const term = await termRepository.getById(id, tx);
+      const termWithMatches = await termRepository.getById(id, batch, tx);
 
-      if (!term) {
+      if (termWithMatches.length === 0) {
         throw new CustomNotFoundError(`Term with id ${id} does not exist`);
       }
 
-      const paragraphs = await paragraphRepository.getMatchesByTerm(
-        term.text,
-        batch,
+      const paragraphs = await paragraphRepository.getParagraphsByIds(
+        termWithMatches.map((match) => match.paragraphId),
         tx,
       );
 
-      return { ...term, paragraphs };
+      return {
+        id: termWithMatches[0].id,
+        categoryId: termWithMatches[0].categoryId,
+        text: termWithMatches[0].text,
+        createdAt: termWithMatches[0].createdAt,
+        paragraphs: paragraphs.map((paragraph) => ({
+          id: paragraph.id,
+          chapterTitle: paragraph.chapter.title,
+          paragraphTokens: paragraph.paragraphTokens.map((paragraphToken) => ({
+            id: paragraphToken.id,
+            text: paragraphToken.text,
+            ...(paragraphToken.term && {
+              termId: paragraphToken.termId as string,
+              termText: paragraphToken.term.text as string,
+            }),
+          })),
+        })),
+      };
     });
   },
 

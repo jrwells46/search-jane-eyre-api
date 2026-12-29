@@ -1,16 +1,17 @@
 import CustomNotFoundError from '../../../src/errors/custom-not-found-error';
 import { LinkType } from '../../../src/enums/term.enums';
 import { filterMockByIndex } from '../../helpers/filter-mock-by-index';
-import mockParagraphs from '../../fixtures/query-results/term/get-paragraph-matches';
-import mockTerm from '../../fixtures/query-results/term/create';
+import mockParagraphs from '../../fixtures/query-results/paragraph/get-paragraph-matches';
+import mockTerm from '../../fixtures/query-results/term/get-by-id';
 import mockTermDto from '../../fixtures/dtos/term/get-term-by-id-dto';
+import type { paragraphModel } from '../../../generated/prisma/models';
 import { prisma } from '../../../src/lib/prisma';
 import { termService } from '../../../src/services/term.service';
 
 jest.mock('../../../src/lib/prisma', () => ({
   prisma: {
-    term: {
-      findUnique: jest.fn(),
+    paragraph: {
+      findMany: jest.fn(),
     },
     $queryRaw: jest.fn(),
     $transaction: jest.fn(),
@@ -28,8 +29,10 @@ describe('getTermByid', () => {
 
   test('get term with link=ALL', async () => {
     prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
-    prismaMock.term.findUnique.mockResolvedValue(mockTerm);
-    prismaMock.$queryRaw.mockResolvedValue(mockParagraphs);
+    prismaMock.$queryRaw.mockResolvedValue(mockTerm);
+    prismaMock.paragraph.findMany.mockResolvedValue(
+      mockParagraphs as unknown as paragraphModel[],
+    );
 
     const result = await termService.getTermById(
       '00000000-0000-0000-0000-000000000000',
@@ -39,17 +42,31 @@ describe('getTermByid', () => {
 
     expect(result).toEqual(mockTermDto);
     expect(prismaMock.$transaction).toHaveBeenCalled();
-    expect(prismaMock.term.findUnique).toHaveBeenCalledWith({
-      where: { id: '00000000-0000-0000-0000-000000000000' },
-    });
     expect(prismaMock.$queryRaw).toHaveBeenCalled();
+    expect(prismaMock.paragraph.findMany).toHaveBeenCalledWith({
+      where: { id: { in: mockTerm.map((term) => term.paragraphId) } },
+      select: {
+        id: true,
+        chapter: { select: { title: true } },
+        paragraphTokens: {
+          select: {
+            id: true,
+            text: true,
+            termId: true,
+            term: { select: { text: true } },
+          },
+        },
+      },
+    });
   });
 
   test('get term with batch', async () => {
+    const filteredMockTerm = filterMockByIndex(mockTerm)(0, 1, 2);
+    const filteredMockParagraphs = filterMockByIndex(mockParagraphs)(0, 1, 2);
     prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
-    prismaMock.term.findUnique.mockResolvedValue(mockTerm);
-    prismaMock.$queryRaw.mockResolvedValue(
-      filterMockByIndex(mockParagraphs)(0, 1, 2),
+    prismaMock.$queryRaw.mockResolvedValue(filteredMockTerm);
+    prismaMock.paragraph.findMany.mockResolvedValue(
+      filteredMockParagraphs as unknown as paragraphModel[],
     );
 
     const result = await termService.getTermById(
@@ -63,17 +80,29 @@ describe('getTermByid', () => {
       paragraphs: filterMockByIndex(mockTermDto.paragraphs)(0, 1, 2),
     });
     expect(prismaMock.$transaction).toHaveBeenCalled();
-    expect(prismaMock.term.findUnique).toHaveBeenCalledWith({
-      where: { id: '00000000-0000-0000-0000-000000000000' },
-    });
     expect(prismaMock.$queryRaw).toHaveBeenCalled();
+    expect(prismaMock.paragraph.findMany).toHaveBeenCalledWith({
+      where: { id: { in: filteredMockTerm.map((term) => term.paragraphId) } },
+      select: {
+        id: true,
+        chapter: { select: { title: true } },
+        paragraphTokens: {
+          select: {
+            id: true,
+            text: true,
+            termId: true,
+            term: { select: { text: true } },
+          },
+        },
+      },
+    });
   });
 
   // Get term with all params
 
   test('term with ID does not exist', async () => {
     prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
-    prismaMock.term.findUnique.mockResolvedValue(null);
+    prismaMock.$queryRaw.mockResolvedValue([]);
 
     await expect(
       termService.getTermById(
@@ -84,9 +113,7 @@ describe('getTermByid', () => {
     ).rejects.toThrow(CustomNotFoundError);
 
     expect(prismaMock.$transaction).toHaveBeenCalled();
-    expect(prismaMock.term.findUnique).toHaveBeenCalledWith({
-      where: { id: '00000000-0000-0000-0000-000000000000' },
-    });
-    expect(prismaMock.$queryRaw).not.toHaveBeenCalled();
+    expect(prismaMock.$queryRaw).toHaveBeenCalled();
+    expect(prismaMock.paragraph.findMany).not.toHaveBeenCalled();
   });
 });
