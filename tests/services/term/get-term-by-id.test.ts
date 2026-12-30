@@ -2,7 +2,7 @@ import CustomNotFoundError from '../../../src/errors/custom-not-found-error';
 import { LinkType } from '../../../src/enums/term.enums';
 import { filterMockByIndex } from '../../helpers/filter-mock-by-index';
 import mockParagraphs from '../../fixtures/query-results/paragraph/get-paragraph-matches';
-import mockTerm from '../../fixtures/query-results/term/get-by-id';
+import mockTerm from '../../fixtures/query-results/term/get-with-paragraph-matches';
 import mockTermDto from '../../fixtures/dtos/term/get-term-by-id-dto';
 import type { paragraphModel } from '../../../generated/prisma/models';
 import { prisma } from '../../../src/lib/prisma';

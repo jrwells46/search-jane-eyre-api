@@ -1,0 +1,124 @@
+import CustomBadRequestError from '../../../src/errors/custom-bad-request.error';
+import CustomNotFoundError from '../../../src/errors/custom-not-found-error';
+import { api } from '../../helpers/request';
+import { convertDates } from '../../helpers/convert-dates';
+import mockCreatedTokens from '../../fixtures/query-results/paragraph-token/create-many';
+import { paragraphTokenService } from '../../../src/services/paragraph-token.service';
+
+jest.mock('../../../src/services/paragraph-token.service');
+
+const mockedService = jest.mocked(paragraphTokenService);
+
+beforeEach(() => jest.clearAllMocks());
+
+describe('POST /tokenize', () => {
+  test('calls paragraphTokenService.tokenize and returns paragraphTokens', async () => {
+    mockedService.tokenize.mockResolvedValue(mockCreatedTokens.termInMiddle);
+
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-000000000000/tokenize')
+      .send({ termId: '11111111-1111-4111-8111-111111111111', matchIndex: 0 });
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual(convertDates(mockCreatedTokens.termInMiddle));
+    expect(paragraphTokenService.tokenize).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      '11111111-1111-4111-8111-111111111111',
+      0,
+    );
+  });
+
+  test('fails on invalid paragraph token ID', async () => {
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-00000000000/tokenize')
+      .send({ termId: '11111111-1111-4111-8111-111111111111', matchIndex: 0 });
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.tokenize).not.toHaveBeenCalled();
+  });
+
+  test('fails on missing termId', async () => {
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-000000000000/tokenize')
+      .send({ matchIndex: 0 });
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.tokenize).not.toHaveBeenCalled();
+  });
+
+  test('fails on missing matchIndex', async () => {
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-000000000000/tokenize')
+      .send({ termId: '11111111-1111-4111-8111-111111111111' });
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.tokenize).not.toHaveBeenCalled();
+  });
+
+  test('fails on invalid termId', async () => {
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-000000000000/tokenize')
+      .send({ termId: '11111111-1111-4111-8111-11111111111', matchIndex: 0 });
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.tokenize).not.toHaveBeenCalled();
+  });
+
+  test('fails on invalid matchIndex (negative integer)', async () => {
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-000000000000/tokenize')
+      .send({ termId: '11111111-1111-4111-8111-111111111111', matchIndex: -1 });
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.tokenize).not.toHaveBeenCalled();
+  });
+
+  test('fails on invalid matchIndex (non-integer)', async () => {
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-000000000000/tokenize')
+      .send({
+        termId: '11111111-1111-4111-8111-111111111111',
+        matchIndex: 'zero',
+      });
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.tokenize).not.toHaveBeenCalled();
+  });
+
+  test('fails when service returns NonFoundError', async () => {
+    mockedService.tokenize.mockImplementation(() => {
+      throw new CustomNotFoundError();
+    });
+
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-000000000000/tokenize')
+      .send({ termId: '11111111-1111-4111-8111-111111111111', matchIndex: 0 });
+    expect(response.status).toBe(404);
+    expect(paragraphTokenService.tokenize).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      '11111111-1111-4111-8111-111111111111',
+      0,
+    );
+  });
+
+  test('fails when service returs BadRequestError', async () => {
+    mockedService.tokenize.mockImplementation(() => {
+      throw new CustomBadRequestError();
+    });
+
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-000000000000/tokenize')
+      .send({ termId: '11111111-1111-4111-8111-111111111111', matchIndex: 0 });
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.tokenize).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      '11111111-1111-4111-8111-111111111111',
+      0,
+    );
+  });
+
+  test('fails on unknown properties in body', async () => {
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-000000000000/tokenize')
+      .send({
+        termId: '11111111-1111-4111-8111-111111111111',
+        matchIndex: 0,
+        additionalProperty: 'additional property',
+      });
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.tokenize).not.toHaveBeenCalled();
+  });
+});

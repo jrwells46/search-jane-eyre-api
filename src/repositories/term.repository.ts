@@ -8,7 +8,18 @@ export const termRepository = {
     });
   },
 
-  async getById(id: string, batch: number, db: DbClient = prisma) {
+  async getTextById(id: string, db: DbClient = prisma) {
+    return await db.term.findUnique({
+      where: { id },
+      select: { text: true },
+    });
+  },
+
+  async getWithParagraphMatches(
+    id: string,
+    batch: number,
+    db: DbClient = prisma,
+  ) {
     interface termWithParagraphMatches {
       id: string;
       categoryId: string;

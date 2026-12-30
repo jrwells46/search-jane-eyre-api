@@ -35,7 +35,11 @@ export const termService = {
     batch: number,
   ): Promise<GetTermByIdDto> {
     return await prisma.$transaction(async (tx) => {
-      const termWithMatches = await termRepository.getById(id, batch, tx);
+      const termWithMatches = await termRepository.getWithParagraphMatches(
+        id,
+        batch,
+        tx,
+      );
 
       if (termWithMatches.length === 0) {
         throw new CustomNotFoundError(`Term with id ${id} does not exist`);
