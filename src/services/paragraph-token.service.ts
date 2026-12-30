@@ -66,7 +66,7 @@ export const paragraphTokenService = {
 
       if (splitText.length <= cutoff) {
         throw new CustomBadRequestError(
-          `Paragraph token with id ${id} does not include term ${term.text}`,
+          `Paragraph token with id ${id} does not include term ${term.text} at matchIndex ${matchIndex}`,
         );
       }
 
