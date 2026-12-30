@@ -28,9 +28,53 @@ describe('GET /terms/:id', () => {
     );
   });
 
-  // Calls termService.getTermById with link=TERM (deferred)
-  // Calls termService.getTermById with link=ANY (deferred)
-  // Calls termService.getTermById with link=NONE (deferred)
+  test('calls termService.getTermById with link=TERM', async () => {
+    const paragraphs = filterMockByIndex(mockTerm.paragraphs)(0);
+    mockedService.getTermById.mockResolvedValue({ ...mockTerm, paragraphs });
+
+    const response = await api.auth
+      .get('/terms/00000000-0000-0000-0000-000000000000')
+      .query({ link: 'TERM' });
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(convertDates({ ...mockTerm, paragraphs }));
+    expect(termService.getTermById).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      LinkType.Term,
+      20,
+    );
+  });
+
+  test('calls termService.getTermById with link=ANY', async () => {
+    const paragraphs = filterMockByIndex(mockTerm.paragraphs)(0, 3);
+    mockedService.getTermById.mockResolvedValue({ ...mockTerm, paragraphs });
+
+    const response = await api.auth
+      .get('/terms/00000000-0000-0000-0000-000000000000')
+      .query({ link: 'ANY' });
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(convertDates({ ...mockTerm, paragraphs }));
+    expect(termService.getTermById).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      LinkType.Any,
+      20,
+    );
+  });
+
+  test('calls termService.getTermById with link=NONE', async () => {
+    const paragraphs = filterMockByIndex(mockTerm.paragraphs)(1, 2, 4);
+    mockedService.getTermById.mockResolvedValue({ ...mockTerm, paragraphs });
+
+    const response = await api.auth
+      .get('/terms/00000000-0000-0000-0000-000000000000')
+      .query({ link: 'NONE' });
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(convertDates({ ...mockTerm, paragraphs }));
+    expect(termService.getTermById).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      LinkType.None,
+      20,
+    );
+  });
 
   test('calls termService.getTermById with link=ALL', async () => {
     mockedService.getTermById.mockResolvedValue(mockTerm);
@@ -47,9 +91,53 @@ describe('GET /terms/:id', () => {
     );
   });
 
-  // Calls termService.getTermById with link=term (deferred)
-  // Calls termService.getTermById with link=any (deferred)
-  // Calls termService.getTermById with link=none (deferred)
+  test('calls termService.getTermById with link=term', async () => {
+    const paragraphs = filterMockByIndex(mockTerm.paragraphs)(0);
+    mockedService.getTermById.mockResolvedValue({ ...mockTerm, paragraphs });
+
+    const response = await api.auth
+      .get('/terms/00000000-0000-0000-0000-000000000000')
+      .query({ link: 'term' });
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(convertDates({ ...mockTerm, paragraphs }));
+    expect(termService.getTermById).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      LinkType.Term,
+      20,
+    );
+  });
+
+  test('calls termService.getTermById with link=any', async () => {
+    const paragraphs = filterMockByIndex(mockTerm.paragraphs)(0, 3);
+    mockedService.getTermById.mockResolvedValue({ ...mockTerm, paragraphs });
+
+    const response = await api.auth
+      .get('/terms/00000000-0000-0000-0000-000000000000')
+      .query({ link: 'any' });
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(convertDates({ ...mockTerm, paragraphs }));
+    expect(termService.getTermById).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      LinkType.Any,
+      20,
+    );
+  });
+
+  test('calls termService.getTermById with link=none', async () => {
+    const paragraphs = filterMockByIndex(mockTerm.paragraphs)(1, 2, 4);
+    mockedService.getTermById.mockResolvedValue({ ...mockTerm, paragraphs });
+
+    const response = await api.auth
+      .get('/terms/00000000-0000-0000-0000-000000000000')
+      .query({ link: 'none' });
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(convertDates({ ...mockTerm, paragraphs }));
+    expect(termService.getTermById).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+      LinkType.None,
+      20,
+    );
+  });
 
   test('calls termService.getTermById with link=all', async () => {
     mockedService.getTermById.mockResolvedValue(mockTerm);

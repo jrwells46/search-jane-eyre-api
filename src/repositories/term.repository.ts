@@ -1,4 +1,5 @@
 import type { DbClient } from '../types/prisma';
+import type { LinkType } from '../enums/term.enums';
 import { prisma } from '../lib/prisma';
 
 export const termRepository = {
@@ -17,6 +18,7 @@ export const termRepository = {
 
   async getWithParagraphMatches(
     id: string,
+    linkType: LinkType,
     batch: number,
     db: DbClient = prisma,
   ) {
@@ -33,11 +35,17 @@ export const termRepository = {
              t.category_id AS "categoryId",
              t.text,
              t.created_at AS "createdAt",
-             p.id as "paragraphId"
+             p.id AS "paragraphId"
       FROM term t
-      LEFT JOIN paragraph_token pt ON pt.text ~* ('\\y' || t.text || '\\y')
-      LEFT JOIN paragraph p on pt.paragraph_id = p.id
-      LEFT JOIN chapter c on p.chapter_id = c.id
+      LEFT JOIN paragraph_token pt ON pt.text ~* ('\\y' || t.text || '\\y') AND CASE 
+        WHEN ${linkType} = 'ALL'  THEN TRUE 
+        WHEN ${linkType} = 'TERM' THEN pt.term_id = ${id}
+        WHEN ${linkType} = 'ANY'  THEN pt.term_id IS NOT NULL
+        WHEN ${linkType} = 'NONE' THEN pt.term_id IS NULL
+        ELSE FALSE
+      END
+      LEFT JOIN paragraph p ON pt.paragraph_id = p.id
+      LEFT JOIN chapter c ON p.chapter_id = c.id
       WHERE t.id = ${id}
       GROUP BY t.id,
                t.category_id,

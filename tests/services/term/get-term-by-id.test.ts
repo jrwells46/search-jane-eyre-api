@@ -23,9 +23,119 @@ const prismaMock = jest.mocked(prisma);
 beforeEach(() => jest.clearAllMocks());
 
 describe('getTermByid', () => {
-  // Get term with link=TERM (deferred)
-  // Get term with link=ANY (deferred)
-  // Get term with link=NONE (deferred)
+  test('get term with link=TERM', async () => {
+    const indexes = [0];
+    const filteredTerm = filterMockByIndex(mockTerm)(...indexes);
+    prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
+    prismaMock.$queryRaw.mockResolvedValue(filteredTerm);
+    prismaMock.paragraph.findMany.mockResolvedValue(
+      filterMockByIndex(mockParagraphs)(
+        ...indexes,
+      ) as unknown as paragraphModel[],
+    );
+
+    const result = await termService.getTermById(
+      '00000000-0000-0000-0000-000000000000',
+      LinkType.Term,
+      20,
+    );
+
+    const paragraphs = filterMockByIndex(mockTermDto.paragraphs)(...indexes);
+    expect(result).toEqual({ ...mockTermDto, paragraphs });
+    expect(prismaMock.$transaction).toHaveBeenCalled();
+    expect(prismaMock.$queryRaw).toHaveBeenCalled();
+    expect(prismaMock.paragraph.findMany).toHaveBeenCalledWith({
+      where: { id: { in: filteredTerm.map((term) => term.paragraphId) } },
+      select: {
+        id: true,
+        chapter: { select: { title: true } },
+        paragraphTokens: {
+          select: {
+            id: true,
+            text: true,
+            termId: true,
+            term: { select: { text: true } },
+          },
+        },
+      },
+    });
+  });
+
+  test('get term with link=ANY', async () => {
+    const indexes = [0, 3];
+    const filteredTerm = filterMockByIndex(mockTerm)(...indexes);
+    prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
+    prismaMock.$queryRaw.mockResolvedValue(filteredTerm);
+    prismaMock.paragraph.findMany.mockResolvedValue(
+      filterMockByIndex(mockParagraphs)(
+        ...indexes,
+      ) as unknown as paragraphModel[],
+    );
+
+    const result = await termService.getTermById(
+      '00000000-0000-0000-0000-000000000000',
+      LinkType.Any,
+      20,
+    );
+
+    const paragraphs = filterMockByIndex(mockTermDto.paragraphs)(...indexes);
+    expect(result).toEqual({ ...mockTermDto, paragraphs });
+    expect(prismaMock.$transaction).toHaveBeenCalled();
+    expect(prismaMock.$queryRaw).toHaveBeenCalled();
+    expect(prismaMock.paragraph.findMany).toHaveBeenCalledWith({
+      where: { id: { in: filteredTerm.map((term) => term.paragraphId) } },
+      select: {
+        id: true,
+        chapter: { select: { title: true } },
+        paragraphTokens: {
+          select: {
+            id: true,
+            text: true,
+            termId: true,
+            term: { select: { text: true } },
+          },
+        },
+      },
+    });
+  });
+
+  test('get term with link=NONE', async () => {
+    const indexes = [1, 2, 4];
+    const filteredTerm = filterMockByIndex(mockTerm)(...indexes);
+    prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
+    prismaMock.$queryRaw.mockResolvedValue(filteredTerm);
+    prismaMock.paragraph.findMany.mockResolvedValue(
+      filterMockByIndex(mockParagraphs)(
+        ...indexes,
+      ) as unknown as paragraphModel[],
+    );
+
+    const result = await termService.getTermById(
+      '00000000-0000-0000-0000-000000000000',
+      LinkType.None,
+      20,
+    );
+
+    const paragraphs = filterMockByIndex(mockTermDto.paragraphs)(...indexes);
+    expect(result).toEqual({ ...mockTermDto, paragraphs });
+    expect(prismaMock.$transaction).toHaveBeenCalled();
+    expect(prismaMock.$queryRaw).toHaveBeenCalled();
+    expect(prismaMock.paragraph.findMany).toHaveBeenCalledWith({
+      where: { id: { in: filteredTerm.map((term) => term.paragraphId) } },
+      select: {
+        id: true,
+        chapter: { select: { title: true } },
+        paragraphTokens: {
+          select: {
+            id: true,
+            text: true,
+            termId: true,
+            term: { select: { text: true } },
+          },
+        },
+      },
+    });
+  });
 
   test('get term with link=ALL', async () => {
     prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
@@ -98,7 +208,43 @@ describe('getTermByid', () => {
     });
   });
 
-  // Get term with all params
+  test('get term with all params', async () => {
+    const indexes = [0];
+    const filteredTerm = filterMockByIndex(mockTerm)(...indexes);
+    prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
+    prismaMock.$queryRaw.mockResolvedValue(filteredTerm);
+    prismaMock.paragraph.findMany.mockResolvedValue(
+      filterMockByIndex(mockParagraphs)(
+        ...indexes,
+      ) as unknown as paragraphModel[],
+    );
+
+    const result = await termService.getTermById(
+      '00000000-0000-0000-0000-000000000000',
+      LinkType.Any,
+      1,
+    );
+
+    const paragraphs = filterMockByIndex(mockTermDto.paragraphs)(...indexes);
+    expect(result).toEqual({ ...mockTermDto, paragraphs });
+    expect(prismaMock.$transaction).toHaveBeenCalled();
+    expect(prismaMock.$queryRaw).toHaveBeenCalled();
+    expect(prismaMock.paragraph.findMany).toHaveBeenCalledWith({
+      where: { id: { in: filteredTerm.map((term) => term.paragraphId) } },
+      select: {
+        id: true,
+        chapter: { select: { title: true } },
+        paragraphTokens: {
+          select: {
+            id: true,
+            text: true,
+            termId: true,
+            term: { select: { text: true } },
+          },
+        },
+      },
+    });
+  });
 
   test('term with ID does not exist', async () => {
     prismaMock.$transaction.mockImplementation((cb) => cb(prismaMock));
