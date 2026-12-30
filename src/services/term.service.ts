@@ -37,6 +37,7 @@ export const termService = {
     return await prisma.$transaction(async (tx) => {
       const termWithMatches = await termRepository.getWithParagraphMatches(
         id,
+        linkType,
         batch,
         tx,
       );
