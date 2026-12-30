@@ -4,7 +4,12 @@ export type GetTermByIdDto = termModel & {
   paragraphs: {
     id: string;
     chapterTitle: string;
-    text: string;
+    paragraphTokens: {
+      id: string;
+      text: string;
+      termId?: string;
+      termName?: string;
+    }[];
   }[];
 };
 
