@@ -11,3 +11,9 @@ export const tokenize: RequestHandler = async (req, res) => {
   );
   res.status(201).json(paragraphTokens);
 };
+
+export const detokenize: RequestHandler = async (req, res) => {
+  const { id } = req.params;
+  const paragraphTokens = await paragraphTokenService.detokenize(id as string);
+  res.status(201).json(paragraphTokens);
+};
