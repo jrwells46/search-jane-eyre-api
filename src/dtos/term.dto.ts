@@ -14,3 +14,5 @@ export type GetTermByIdDto = termModel & {
 };
 
 export type CreateTermDto = termModel;
+
+export type UpdateTermDto = termModel;

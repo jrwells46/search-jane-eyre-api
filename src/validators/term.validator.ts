@@ -17,12 +17,25 @@ export const getTermByIdRules = [
 export const createTermRules = [
   checkExact(
     [
-      body('categoryId').isUUID().withMessage('categoryId is required'),
+      body('categoryId').isUUID().withMessage('categoryId must be a UUID'),
       body('text').trim().notEmpty().withMessage('text is required'),
     ],
     {
       locations: ['body'],
       message: 'Only categoryId and text fields are expected in request body',
+    },
+  ),
+];
+
+export const updateTermRules = [
+  checkExact(
+    [
+      param('id').isUUID().withMessage('Term ID must be a UUID'),
+      body('categoryId').isUUID().withMessage('categoryId must be a UUID'),
+    ],
+    {
+      locations: ['body'],
+      message: 'Only categoryId field is expected in request body',
     },
   ),
 ];
