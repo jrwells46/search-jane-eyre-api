@@ -64,4 +64,11 @@ export const termRepository = {
       data: { categoryId, text },
     });
   },
+
+  async update(id: string, categoryId: string, db: DbClient = prisma) {
+    return await db.term.update({
+      where: { id },
+      data: { categoryId },
+    });
+  },
 };

@@ -22,3 +22,10 @@ export const createTerm: RequestHandler = async (req, res) => {
   );
   res.status(201).json(term);
 };
+
+export const updateTerm: RequestHandler = async (req, res) => {
+  const { id } = req.params;
+  const { categoryId } = req.body;
+  const term = await termService.updateTerm(id as string, categoryId as string);
+  res.status(201).json(term);
+};

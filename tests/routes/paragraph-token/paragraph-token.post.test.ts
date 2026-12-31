@@ -12,7 +12,7 @@ const mockedService = jest.mocked(paragraphTokenService);
 
 beforeEach(() => jest.clearAllMocks());
 
-describe('POST /tokenize', () => {
+describe('POST /paragraph-tokens/:id/tokenize', () => {
   test('calls paragraphTokenService.tokenize and returns paragraphTokens', async () => {
     mockedService.tokenize.mockResolvedValue(mockCreatedTokens.termInMiddle);
 
@@ -124,7 +124,7 @@ describe('POST /tokenize', () => {
   });
 });
 
-describe('POST /detokenize', () => {
+describe('POST /paragraph-tokens/:id/detokenize', () => {
   test('calls paragraphTokenService.detokenize and returns paragraphTokens', async () => {
     mockedService.detokenize.mockResolvedValue(mockRestoredTokens.termInMiddle);
 
