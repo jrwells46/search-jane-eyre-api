@@ -3,6 +3,7 @@ import CustomNotFoundError from '../../../src/errors/custom-not-found-error';
 import { api } from '../../helpers/request';
 import { convertDates } from '../../helpers/convert-dates';
 import mockCreatedTokens from '../../fixtures/query-results/paragraph-token/create-many';
+import mockRestoredTokens from '../../fixtures/query-results/paragraph-token/delete-all-in-paragraph';
 import { paragraphTokenService } from '../../../src/services/paragraph-token.service';
 
 jest.mock('../../../src/services/paragraph-token.service');
@@ -94,7 +95,7 @@ describe('POST /tokenize', () => {
     );
   });
 
-  test('fails when service returs BadRequestError', async () => {
+  test('fails when service returns BadRequestError', async () => {
     mockedService.tokenize.mockImplementation(() => {
       throw new CustomBadRequestError();
     });
@@ -118,6 +119,67 @@ describe('POST /tokenize', () => {
         matchIndex: 0,
         additionalProperty: 'additional property',
       });
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.tokenize).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /detokenize', () => {
+  test('calls paragraphTokenService.detokenize and returns paragraphTokens', async () => {
+    mockedService.detokenize.mockResolvedValue(mockRestoredTokens.termInMiddle);
+
+    const response = await api.auth.post(
+      '/paragraph-tokens/00000000-0000-0000-0000-000000000000/detokenize',
+    );
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual(
+      convertDates(mockRestoredTokens.termInMiddle),
+    );
+    expect(paragraphTokenService.detokenize).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+    );
+  });
+
+  test('fails on invalid paragraph token ID', async () => {
+    const response = await api.auth.post(
+      '/paragraph-tokens/00000000-0000-0000-0000-00000000000/detokenize',
+    );
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.detokenize).not.toHaveBeenCalled();
+  });
+
+  test('fails on paragraph token ID that cannot be found', async () => {
+    mockedService.detokenize.mockImplementation(() => {
+      throw new CustomNotFoundError();
+    });
+
+    const response = await api.auth.post(
+      '/paragraph-tokens/00000000-0000-0000-0000-000000000000/detokenize',
+    );
+    expect(response.status).toBe(404);
+    expect(paragraphTokenService.detokenize).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+    );
+  });
+
+  test('fails on paragraph token not associated to a termId', async () => {
+    mockedService.detokenize.mockImplementation(() => {
+      throw new CustomBadRequestError();
+    });
+
+    const response = await api.auth.post(
+      '/paragraph-tokens/00000000-0000-0000-0000-000000000000/detokenize',
+    );
+    expect(response.status).toBe(400);
+    expect(paragraphTokenService.detokenize).toHaveBeenCalledWith(
+      '00000000-0000-0000-0000-000000000000',
+    );
+  });
+
+  test('fails on unknown properties in body', async () => {
+    const response = await api.auth
+      .post('/paragraph-tokens/00000000-0000-0000-0000-000000000000/detokenize')
+      .send({ additionalProperty: 'additional property' });
     expect(response.status).toBe(400);
     expect(paragraphTokenService.tokenize).not.toHaveBeenCalled();
   });

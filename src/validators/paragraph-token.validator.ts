@@ -15,3 +15,13 @@ export const tokenizeRules = [
     },
   ),
 ];
+
+export const detokenizeRules = [
+  checkExact(
+    [param('id').isUUID().withMessage('Paragraph token ID must be a UUID')],
+    {
+      locations: ['body'],
+      message: 'Request body not expected to supply any properties',
+    },
+  ),
+];
