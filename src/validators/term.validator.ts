@@ -39,3 +39,7 @@ export const updateTermRules = [
     },
   ),
 ];
+
+export const deleteTermRules = [
+  param('id').isUUID().withMessage('Term ID must be a UUID'),
+];
