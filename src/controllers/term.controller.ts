@@ -29,3 +29,9 @@ export const updateTerm: RequestHandler = async (req, res) => {
   const term = await termService.updateTerm(id as string, categoryId as string);
   res.status(201).json(term);
 };
+
+export const deleteTerm: RequestHandler = async (req, res) => {
+  const { id } = req.params;
+  await termService.deleteTerm(id as string);
+  res.sendStatus(204);
+};

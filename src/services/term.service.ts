@@ -68,7 +68,7 @@ export const termService = {
       }
 
       const paragraphs = await paragraphRepository.getParagraphsByIds(
-        termWithMatches.map((match) => match.paragraphId),
+        termWithMatches.map((match) => match.paragraphId).filter(Boolean),
         tx,
       );
 
@@ -115,5 +115,24 @@ export const termService = {
         throw error;
       }
     });
+  },
+
+  async deleteTerm(id: string): Promise<void> {
+    try {
+      await termRepository.delete(id);
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        if (error.code === 'P2025') {
+          throw new CustomNotFoundError(`Term with id ${id} not found`);
+        }
+
+        if (error.code === 'P2003') {
+          throw new CustomBadRequestError(
+            `Term with id ${id} still associated to paragraph tokens`,
+          );
+        }
+      }
+      throw error;
+    }
   },
 };

@@ -26,7 +26,7 @@ const protectedEndpoints: { path: string; method: HttpMethod }[] = [
   { path: '/terms', method: 'post' },
   { path: '/terms/:id', method: 'get' },
   { path: '/terms/:id', method: 'patch' },
-  // { path: '/terms/:id', method: 'delete' },
+  { path: '/terms/:id', method: 'delete' },
   { path: '/words', method: 'get' },
   { path: '/words/:id', method: 'patch' },
   { path: '/words/prune', method: 'post' },

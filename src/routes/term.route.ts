@@ -1,6 +1,7 @@
 import * as controller from '../controllers/term.controller';
 import {
   createTermRules,
+  deleteTermRules,
   getTermByIdRules,
   updateTermRules,
 } from '../validators/term.validator';
@@ -14,5 +15,7 @@ termRouter.get('/:id', getTermByIdRules, validate, controller.getTermById);
 termRouter.post('/', createTermRules, validate, controller.createTerm);
 
 termRouter.patch('/:id', updateTermRules, validate, controller.updateTerm);
+
+termRouter.delete('/:id', deleteTermRules, validate, controller.deleteTerm);
 
 export default termRouter;

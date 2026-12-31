@@ -71,4 +71,8 @@ export const termRepository = {
       data: { categoryId },
     });
   },
+
+  async delete(id: string, db: DbClient = prisma) {
+    return await db.term.delete({ where: { id } });
+  },
 };
